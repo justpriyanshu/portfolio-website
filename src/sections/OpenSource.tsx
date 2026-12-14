@@ -22,10 +22,10 @@ export default function OpenSource() {
         <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 lg:grid-cols-5">
           {orgs.map((o, i) => (
             <ScaleIn key={o.name} delay={(i % 6) * 0.06}>
-              <ExtLink href={o.url} className={`relative flex h-16 items-center justify-center gap-3 px-6 transition-transform duration-200 hover:-translate-y-0.5 ${TILTS[i % TILTS.length]}`}>
+              <ExtLink href={o.url} className={`relative flex min-h-16 items-center justify-center gap-2 px-4 py-2 transition-transform sm:gap-3 sm:px-6 duration-200 hover:-translate-y-0.5 ${TILTS[i % TILTS.length]}`}>
                 <span aria-hidden="true" className="ca-tape-strip absolute inset-0" style={{ backgroundColor: TONES[i % TONES.length], clipPath: TAPE_CLIP }} />
                 <img src={o.logo} alt="" loading="lazy" className="relative z-10 h-8 w-8 shrink-0 rounded-md object-cover" />
-                <span className="ca-mono relative z-10 truncate text-xs font-bold uppercase tracking-widest text-[var(--ca-ink)] sm:text-sm">{o.name}</span>
+                <span className="ca-mono relative z-10 text-[11px] font-bold uppercase leading-tight tracking-wider text-[var(--ca-ink)] sm:text-sm sm:tracking-widest">{o.name}</span>
               </ExtLink>
             </ScaleIn>
           ))}

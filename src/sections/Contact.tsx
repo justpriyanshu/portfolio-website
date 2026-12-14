@@ -11,7 +11,7 @@ export default function Contact() {
         <ScaleIn from={0.85}>
           <BigSmiley className="h-52 w-52 sm:h-64 sm:w-64" />
         </ScaleIn>
-        <LetterReveal text="Let's talk" stagger={0.05} className="ca-display text-7xl uppercase leading-[0.9] tracking-tight text-[var(--ca-ink)] sm:text-9xl" />
+        <LetterReveal text="Let’s talk" stagger={0.05} className="ca-display text-7xl uppercase leading-[0.9] tracking-tight text-[var(--ca-ink)] sm:text-9xl" />
         <FadeUp delay={0.1}>
           <p className="ca-hand mx-auto max-w-xl text-2xl leading-snug text-[var(--ca-ink)]/80 sm:text-3xl">{site.contactBlurb}</p>
         </FadeUp>
