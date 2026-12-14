@@ -1,0 +1,31 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import Header from './Header'
+import Hero from './Hero'
+
+describe('Header', () => {
+  it('links to every section anchor', () => {
+    render(<Header />)
+    const nav = screen.getByRole('navigation', { name: 'Primary' })
+    const hrefs = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toEqual(['#home', '#about', '#work', '#opensource'])
+    expect(screen.getAllByRole('link', { name: /contact/i })[0]).toHaveAttribute('href', '#contact')
+  })
+
+  it('toggles the mobile menu', async () => {
+    render(<Header />)
+    const btn = screen.getByRole('button', { name: 'Toggle menu' })
+    expect(btn).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(btn)
+    expect(btn).toHaveAttribute('aria-expanded', 'true')
+  })
+})
+
+describe('Hero', () => {
+  it('has the headline and the big name', () => {
+    const { container } = render(<Hero />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I build software and models that hold up to scrutiny.')
+    expect([...container.querySelectorAll('.sr-only')].some((n) => n.textContent === 'PRIYANSHU')).toBe(true)
+  })
+})

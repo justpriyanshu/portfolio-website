@@ -41,7 +41,7 @@ export const site = {
   roleLong: 'SDE · Data Science · Quant',
   location: 'Ranchi, India',
   status: 'Open to internships and good problems',
-  heroTitle: ['I build software,', 'models and trading tools that hold up', 'to scrutiny.'] as [string, string, string],
+  heroTitle: ['I build software', 'and models that hold up', 'to scrutiny.'] as [string, string, string],
   notes: [
     { text: 'ships real code', color: 'var(--ca-purple)' },
     { text: 'minds the stats', color: 'var(--ca-yellow-soft)' },
