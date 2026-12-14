@@ -6,8 +6,8 @@ import { projects } from '../content'
 describe('tabOffset', () => {
   it('starts flush and spreads six tabs evenly so the last one still fits', () => {
     expect(tabOffset(0, 6)).toBe('0')
-    expect(tabOffset(1, 6)).toBe('min(calc(21% - 72px), calc((100% - 250px) * 0.2))')
-    expect(tabOffset(5, 6)).toBe('min(calc(105% - 72px), calc((100% - 250px) * 1))')
+    expect(tabOffset(1, 6)).toBe('min(calc(21% - 72px), calc((100% - 262px) * 0.2))')
+    expect(tabOffset(5, 6)).toBe('min(calc(105% - 72px), calc((100% - 262px) * 1))')
   })
 })
 

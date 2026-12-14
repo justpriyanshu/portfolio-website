@@ -106,8 +106,8 @@ function FraudTable() {
     <Frame title="IEEE-CIS · PR-AUC vs LightGBM">
       <div className="flex flex-col gap-2">
         {rows.map(([name, d]) => (
-          <div key={name} className="grid grid-cols-[7.5rem_1fr_3.5rem] items-center gap-2 sm:grid-cols-[9rem_1fr_4rem]">
-            <span className={`${MONO} truncate text-[11px] font-bold uppercase sm:text-xs`}>{name}</span>
+          <div key={name} className="grid grid-cols-[5.75rem_1fr_3rem] items-center gap-2 sm:grid-cols-[9rem_1fr_4rem]">
+            <span className={`${MONO} truncate text-[10px] font-bold uppercase sm:text-xs`}>{name}</span>
             <div className="relative h-4 bg-white">
               <span className="absolute inset-y-0 left-[94%] w-0.5 bg-[var(--ca-ink)]" />
               <div

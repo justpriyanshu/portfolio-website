@@ -9,7 +9,7 @@ import { ProjectPanel } from '../components/panels'
 export function tabOffset(i: number, n: number): string {
   if (i === 0) return '0'
   const share = +(i / (n - 1)).toFixed(4)
-  return `min(calc(${21 * i}% - 72px), calc((100% - 250px) * ${share}))`
+  return `min(calc(${21 * i}% - 72px), calc((100% - 262px) * ${share}))`
 }
 
 export function cardTheme(color: CardColor) {
@@ -32,6 +32,7 @@ function ProjectCard({ p, i, n }: { p: Project; i: number; n: number }) {
     <article className="lg:sticky lg:top-28">
       <div className="flex" style={{ marginLeft: tabOffset(i, n) }}>
         <span
+          data-tab
           className={`ca-mono inline-flex items-center gap-2 whitespace-nowrap py-3.5 pr-14 text-xs font-bold uppercase tracking-[0.2em] sm:py-4 sm:text-sm ${text} ${i === 0 ? TAB_FIRST : TAB_REST}`}
           style={{ backgroundColor: bg }}
         >
@@ -39,7 +40,7 @@ function ProjectCard({ p, i, n }: { p: Project; i: number; n: number }) {
           Project {String(i + 1).padStart(2, '0')}
         </span>
       </div>
-      <div className="grid grid-cols-1 gap-6 p-6 sm:p-10 lg:min-h-[calc(100vh-14rem)] lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:p-14" style={{ backgroundColor: bg }}>
+      <div data-card className="grid grid-cols-1 gap-6 p-6 sm:p-10 lg:min-h-[calc(100vh-14rem)] lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:p-14" style={{ backgroundColor: bg }}>
         <div className="flex flex-col">
           <span className={`ca-mono inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] ${text}`}>
             <span className="h-3 w-3 rounded-full" style={{ backgroundColor: line }} />
@@ -69,7 +70,8 @@ function ProjectCard({ p, i, n }: { p: Project; i: number; n: number }) {
           <div className="relative">
             <FrameTape />
             <div
-              className="relative aspect-square w-full overflow-hidden border-4 bg-[var(--ca-surface)] text-[var(--ca-ink)] sm:aspect-[4/3] lg:aspect-auto lg:h-[calc(100vh-21rem)] lg:min-h-[22rem]"
+              data-panel
+              className="relative min-h-[20rem] w-full overflow-hidden border-4 bg-[var(--ca-surface)] text-[var(--ca-ink)] sm:aspect-[4/3] lg:aspect-auto lg:h-[calc(100vh-21rem)] lg:min-h-[22rem]"
               style={{ borderColor: line }}
             >
               <ProjectPanel kind={p.panel} />

@@ -5,7 +5,7 @@ import { mkdirSync } from 'node:fs'
 
 const out = process.argv[2] ?? 'shots'
 const url = process.argv[3] ?? 'http://localhost:4173/'
-const widths = [375, 768, 1280, 1536]
+const widths = [320, 375, 768, 1024, 1280, 1536]
 mkdirSync(out, { recursive: true })
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' })
@@ -27,6 +27,18 @@ for (const w of widths) {
   const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
   if (sw > iw) { failed = true; console.log(`FAIL ${w}px: horizontal overflow scrollWidth=${sw} > ${iw}`) }
   else console.log(`ok ${w}px: no horizontal overflow`)
+  // project panels must not clip their content
+  const clipped = await page.$$eval('[data-panel]', (els) => els.map((e, i) => [i + 1, e.scrollHeight - e.clientHeight]).filter(([, d]) => d > 1))
+  if (clipped.length) { failed = true; console.log(`FAIL ${w}px: panels clipped (panel, px) ${JSON.stringify(clipped)}`) }
+  // card tabs must stay within their card
+  const tabOver = await page.$$eval('#work article', (arts) => arts.map((a, i) => {
+    const tab = a.querySelector('[data-tab]').getBoundingClientRect(); const card = a.querySelector('[data-card]').getBoundingClientRect()
+    return [i + 1, Math.round(tab.right - card.right)]
+  }).filter(([, d]) => d > 0))
+  if (tabOver.length) { failed = true; console.log(`FAIL ${w}px: tabs past card edge (card, px) ${JSON.stringify(tabOver)}`) }
+  // hero floating notes/stickers must be fully on screen
+  const offscreen = await page.$$eval('#home [data-float]', (els) => els.filter((e) => e.offsetParent !== null).map((e) => { const r = e.getBoundingClientRect(); return [e.textContent, Math.round(r.left), Math.round(r.right)] }).filter(([, l, r]) => l < 0 || r > innerWidth))
+  if (offscreen.length) { failed = true; console.log(`FAIL ${w}px: hero notes clipped ${JSON.stringify(offscreen)}`) }
   await page.screenshot({ path: `${out}/full-${w}.png`, fullPage: true })
   await page.screenshot({ path: `${out}/top-${w}.png` })
   await page.close()

@@ -36,8 +36,8 @@ export default function Hero() {
             <Scribble className="mt-1 h-3 w-20" />
           </div>
 
-          {/* notes, inline below lg */}
-          <div className="mt-4 flex flex-wrap justify-center gap-2 lg:hidden">
+          {/* notes, inline below xl */}
+          <div className="mt-4 flex flex-wrap justify-center gap-2 xl:hidden">
             <DropIn rotate={-4} delay={0}><Pill text={n1.text} color={n1.color} /></DropIn>
             <DropIn rotate={4} delay={0.1}><Pill text={n2.text} color={n2.color} /></DropIn>
           </div>
@@ -55,19 +55,19 @@ export default function Hero() {
               </DoodleBox>
             </ScaleIn>
 
-            {/* floating notes + stickers around the name, lg and up */}
-            <div className="pointer-events-none absolute -inset-x-24 -inset-y-6 hidden lg:block">
+            {/* floating notes + stickers around the name, xl and up */}
+            <div className="pointer-events-none absolute -inset-x-24 -inset-y-6 hidden xl:block">
               <div className="absolute inset-0">
                 <div className="pointer-events-auto absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
-                  <DropIn rotate={-8} delay={0}><Pill text={n1.text} color={n1.color} /></DropIn>
+                  <DropIn rotate={-8} delay={0}><span data-float><Pill text={n1.text} color={n1.color} /></span></DropIn>
                 </div>
                 <div className="pointer-events-auto absolute right-0 top-0 -translate-y-1/2 translate-x-1/2">
-                  <DropIn rotate={7} delay={0.12}><Pill text={n2.text} color={n2.color} /></DropIn>
+                  <DropIn rotate={7} delay={0.12}><span data-float><Pill text={n2.text} color={n2.color} /></span></DropIn>
                 </div>
               </div>
               <div className="pointer-events-auto absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2">
                 <DropIn y={-140} rotate={-4} damping={8} delay={2}>
-                  <span className="relative inline-block">
+                  <span data-float className="relative inline-block">
                     <Sticker text={site.role} color="var(--ca-yellow)" />
                     <CurlArrow className="absolute -right-7 -top-4 h-8 w-8 -scale-x-100" />
                   </span>
@@ -75,7 +75,7 @@ export default function Hero() {
               </div>
               <div className="pointer-events-auto absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2">
                 <DropIn y={-140} rotate={2} damping={8} delay={2.15}>
-                  <span className="relative inline-block">
+                  <span data-float className="relative inline-block">
                     <CurlArrow className="absolute -left-6 -top-6 h-8 w-8" />
                     <Sticker text={site.location} color="var(--ca-mint)" />
                   </span>
@@ -92,8 +92,8 @@ export default function Hero() {
           <Lens lensRef={lensRef} group="name" />
         </div>
 
-        {/* stickers inline below lg */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:hidden">
+        {/* stickers inline below xl */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-5 xl:hidden">
           <DropIn y={-90} rotate={-3} damping={9} delay={2}>
             <Sticker text={site.role} color="var(--ca-yellow)" className="text-xl sm:text-2xl" />
           </DropIn>
