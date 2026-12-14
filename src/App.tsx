@@ -3,6 +3,9 @@ import Header from './sections/Header'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import Work from './sections/Work'
+import OpenSource from './sections/OpenSource'
+import Contact from './sections/Contact'
+import Footer from './sections/Footer'
 
 export default function App() {
   return (
@@ -14,7 +17,10 @@ export default function App() {
         <Hero />
         <About />
         <Work />
+        <OpenSource />
+        <Contact />
       </main>
+      <Footer />
     </div>
   )
 }
