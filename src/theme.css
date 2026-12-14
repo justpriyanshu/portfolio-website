@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/handjet/full.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/just-me-again-down-here/index.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fdfdfb;
+}
+
+.t-creative-artsy {
+  --font-artsy-display: "Handjet Variable", "Arial Black", sans-serif;
+  --font-artsy-hand: "Just Me Again Down Here", "Comic Sans MS", cursive;
+  --font-artsy-mono: "DM Mono", ui-monospace, monospace;
+  --font-artsy-sans: "Inter Variable", system-ui, sans-serif;
+
+  --ca-surface: #fdfdfb;
+  --ca-ink: #191510;
+  --ca-gray: #857b69;
+  --ca-chrome: #ece3d1;
+  --ca-tick: #c0b49d;
+  --ca-grid-line: #1915100f;
+  --ca-grid-dot: #19151029;
+  --ca-blue: #2b57d6;
+  --ca-cyan: #b7c6ef;
+  --ca-yellow: #f7c948;
+  --ca-yellow-soft: #f3e2ad;
+  --ca-tan: #f3e2ad;
+  --ca-magenta: #ff4d8d;
+  --ca-pink: #ff4d8d;
+  --ca-green: #16b06a;
+  --ca-mint: #a9dfc6;
+  --ca-pink-soft: #ffc6da;
+  --ca-purple: #a9dfc6;
+  --ca-orange: #ff6a35;
+  --ca-brown: #5c3a2e;
+  --ca-star: #f7c948;
+  font-family: var(--font-artsy-sans);
+}
+
+.t-creative-artsy .ca-grid {
+  background-color: var(--ca-surface);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--ca-grid-dot) 33px, var(--ca-grid-dot) 34px);
+}
+
+.t-creative-artsy .ca-doodle-box {
+  border-radius: 255px 15px 225px/15px 225px 15px 255px;
+}
+
+.t-creative-artsy .ca-display {
+  font-family: var(--font-artsy-display);
+  font-variation-settings: "ELGR" 1, "ELSH" 7;
+  font-weight: 800;
+}
+
+.t-creative-artsy .ca-hand {
+  font-family: var(--font-artsy-hand);
+}
+
+.t-creative-artsy .ca-mono {
+  font-family: var(--font-artsy-mono);
+}
+
+.ca-grain {
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='cn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cn)'/%3E%3C/svg%3E");
+}
+
+.t-creative-artsy .ca-tape-strip {
+  opacity: 0.8;
+  filter: drop-shadow(0 1.5px 1px #19151038);
+}
+.t-creative-artsy .ca-tape-strip::before {
+  content: "";
+  background: linear-gradient(110deg, #ffffff6b 0%, #fff0 34%, #ffffff2e 60%, #fff0 86%);
+  position: absolute;
+  inset: 0;
+}
+.t-creative-artsy .ca-tape {
+  position: relative;
+}
+.t-creative-artsy .ca-tape::after {
+  content: "";
+  border-top: 0 solid #0000;
+  border-bottom: 15px solid #19151038;
+  border-left: 15px solid #0000;
+  border-right: 0 solid #0000;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.t-creative-artsy .ca-wobble { animation: 2.8s ease-in-out infinite ca-wobble; }
+.t-creative-artsy .ca-spin-slow { animation: 9s linear infinite ca-spin; }
+.t-creative-artsy .ca-blink { transform-origin: 50%; transform-box: fill-box; animation: 4.4s ease-in-out infinite ca-blink; }
+.t-creative-artsy .ca-emoji-a { animation: 4.4s ease-in-out infinite ca-emoji-swap; }
+.t-creative-artsy .ca-emoji-b { opacity: 0; animation: 4.4s ease-in-out -2.2s infinite ca-emoji-swap; }
+
+.t-creative-artsy .ca-splash { animation: 0.45s 1.7s forwards ca-splash-out; }
+.t-creative-artsy .ca-splash-b1 { animation: 10ms linear 0.9s forwards ca-splash-swap; }
+.t-creative-artsy .ca-splash-b2 { opacity: 0; animation: 10ms linear 0.9s forwards ca-splash-in; transform: none; }
+.t-creative-artsy .ca-splash-char { opacity: 0; animation: 0.22s forwards ca-splash-in; transform: translateY(0.3em); }
+
+@keyframes ca-wobble { 0%, to { transform: rotate(6deg); } 50% { transform: rotate(-5deg); } }
+@keyframes ca-spin { to { transform: rotate(360deg); } }
+@keyframes ca-blink { 0%, 91%, to { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+@keyframes ca-splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes ca-splash-swap { to { opacity: 0; visibility: hidden; } }
+@keyframes ca-splash-in { to { opacity: 1; transform: none; } }
+@keyframes ca-emoji-swap { 0%, 48% { opacity: 1; } 52%, 98% { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .t-creative-artsy .ca-wobble,
+  .t-creative-artsy .ca-spin-slow,
+  .t-creative-artsy .ca-blink,
+  .t-creative-artsy .ca-emoji-a { animation: none; }
+  .t-creative-artsy .ca-emoji-b { animation: none; opacity: 0; }
+  .t-creative-artsy .ca-splash { display: none; }
+}
