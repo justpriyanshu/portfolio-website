@@ -1,6 +1,7 @@
 import Splash from './sections/Splash'
 import Header from './sections/Header'
 import Hero from './sections/Hero'
+import About from './sections/About'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <About />
       </main>
     </div>
   )
