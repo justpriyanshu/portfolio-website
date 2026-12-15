@@ -59,7 +59,13 @@ export const site = {
   bio: 'I’m an MSc student in Quantitative Economics and Data Science at BIT Mesra, and I like problems where the code, the maths and the data all have to agree. I write backend and retrieval systems, test models until they confess, and send fixes upstream to OpenStreetMap’s Nominatim and Kiwix.',
   email: 'priyanshuranjan055@gmail.com',
   avatar: asset('avatar.jpg'),
-  heroPhotos: [asset('photos/desk.jpg'), asset('photos/workspace.jpg')] as [string, string],
+  // To use your own pictures, overwrite these files in public/photos (portrait, about 4:5).
+  heroPhotos: [
+    { src: asset('photos/cat-1.jpg'), caption: 'cat' },
+    { src: asset('photos/me-1.jpg'), caption: 'me' },
+    { src: asset('photos/me-2.jpg'), caption: 'me again' },
+    { src: asset('photos/cat-2.jpg'), caption: 'another cat' },
+  ],
   polaroids: [
     { src: asset('photos/desk.jpg'), caption: '2026' },
     { src: asset('photos/workspace.jpg'), caption: 'my workspace' },

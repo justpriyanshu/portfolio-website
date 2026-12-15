@@ -13,7 +13,7 @@ describe('projects', () => {
 
 describe('image assets', () => {
   it('has a file in public/ for every tool logo and project screenshot', () => {
-    const files = [...toolbox.flatMap((g) => g.tools.map((t) => t.logo)), ...orgs.flatMap((o) => [o.logo, o.shot.src]), ...projects.map((p) => p.shot.src)]
+    const files = [...toolbox.flatMap((g) => g.tools.map((t) => t.logo)), ...orgs.flatMap((o) => [o.logo, o.shot.src]), ...projects.map((p) => p.shot.src), ...content.site.heroPhotos.map((p) => p.src)]
     for (const f of files) expect(existsSync(`public/${f.replace(/^\.?\//, '')}`), f).toBe(true)
   })
 })

@@ -1,17 +1,16 @@
 import { site } from '../content'
-import { DropIn, Float, LetterReveal, Lens, ScaleIn, useLens } from '../motion'
-import { DoodleBox, Pill, Sticker } from '../components/atoms'
+import { DropIn, LetterReveal, Lens, ScaleIn, useLens } from '../motion'
+import { DoodleBox, Pill, Polaroid, Sticker } from '../components/atoms'
 import { ArrowIcon, CurlArrow, Scribble } from '../components/icons'
 
-function PhotoBubble({ src, className }: { src: string; className: string }) {
-  return (
-    <span className={`flex items-center justify-center rounded-full bg-[var(--ca-orange)] p-1.5 ${className}`}>
-      <span className="relative block h-full w-full overflow-hidden rounded-full">
-        <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-      </span>
-    </span>
-  )
-}
+// Two photos lean together on each side of the headline. The bottom offsets include the
+// 56px header, which pushes the hero's lower edge below the first screen.
+const PHOTO_SPOTS = [
+  'left-[max(4%,calc(50%-43rem))] bottom-[6.5rem] -rotate-6',
+  'left-[calc(max(4%,50%-43rem)+8.5rem)] bottom-[5rem] rotate-3',
+  'right-[calc(max(4%,50%-43rem)+8.5rem)] bottom-[5rem] -rotate-3',
+  'right-[max(4%,calc(50%-43rem))] bottom-[6.5rem] rotate-6',
+]
 
 // The lens roams the whole hero, so it can reach the notes around the name.
 const LENS_RANGE: [number, number] = [0, 100]
@@ -23,15 +22,6 @@ export default function Hero() {
 
   return (
     <section id="home" onMouseMove={onMove} className="group/name ca-grid relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden px-4 pb-12 pt-4 sm:pb-16">
-      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-        <Float className="absolute left-[12%] top-[68%]" amplitude={8} rotate={4} duration={5}>
-          <PhotoBubble src={site.heroPhotos[0]} className="h-20 w-20 -rotate-6" />
-        </Float>
-        <Float className="absolute right-[12%] top-[71%]" amplitude={7} rotate={4} duration={6} delay={0.4}>
-          <PhotoBubble src={site.heroPhotos[1]} className="h-20 w-20 rotate-6" />
-        </Float>
-      </div>
-
       <div className="relative mx-auto flex max-w-5xl flex-col items-center pt-1 text-center sm:pt-2">
         <div className="relative flex w-full flex-col items-center">
           <div className="flex flex-col items-center text-[var(--ca-ink)]">
@@ -116,6 +106,14 @@ export default function Hero() {
           </span>
           Contact me
         </a>
+      </div>
+
+      <div className="mx-auto mt-14 grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-4 roomy:static roomy:m-0 roomy:block">
+        {site.heroPhotos.map((p, i) => (
+          <div key={p.src} data-hero-photo className={`roomy:absolute ${PHOTO_SPOTS[i]}`}>
+            <DropIn rotate={0} delay={0.12 * i}><Polaroid src={p.src} caption={p.caption} className="w-32 sm:w-36" /></DropIn>
+          </div>
+        ))}
       </div>
 
       <Lens lensRef={lensRef} group="name" />

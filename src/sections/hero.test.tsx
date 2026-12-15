@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Header from './Header'
 import Hero from './Hero'
+import { site } from '../content'
 
 describe('Header', () => {
   it('links to every section anchor', () => {
@@ -27,5 +28,11 @@ describe('Hero', () => {
     const { container } = render(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I build software and models that hold up to scrutiny.')
     expect([...container.querySelectorAll('.sr-only')].some((n) => n.textContent === 'PRIYANSHU')).toBe(true)
+  })
+
+  it('has four photo spots for cats and me', () => {
+    render(<Hero />)
+    for (const p of site.heroPhotos) expect(screen.getByAltText(p.caption)).toHaveAttribute('src', p.src)
+    expect(site.heroPhotos).toHaveLength(4)
   })
 })

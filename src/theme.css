@@ -5,6 +5,9 @@
 @import "@fontsource/dm-mono/400.css";
 @import "@fontsource/dm-mono/500.css";
 
+/* Room for the hero photos beside the headline; otherwise they go below it. */
+@custom-variant roomy (@media (min-width: 1280px) and (min-height: 780px));
+
 html {
   scroll-behavior: smooth;
 }
