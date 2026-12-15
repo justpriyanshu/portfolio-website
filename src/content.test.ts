@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import * as content from './content'
 import { orgs, projects, toolbox, socials, education, coding } from './content'
@@ -13,7 +13,7 @@ describe('projects', () => {
 
 describe('image assets', () => {
   it('has a file in public/ for every tool logo and project screenshot', () => {
-    const files = [...toolbox.flatMap((g) => g.tools.map((t) => t.logo)), ...orgs.flatMap((o) => [o.logo, o.shot.src])]
+    const files = [...toolbox.flatMap((g) => g.tools.map((t) => t.logo)), ...orgs.flatMap((o) => [o.logo, o.shot.src]), ...projects.map((p) => p.shot.src)]
     for (const f of files) expect(existsSync(`public/${f.replace(/^\.?\//, '')}`), f).toBe(true)
   })
 })
@@ -69,9 +69,8 @@ describe('coding profiles', () => {
 })
 
 describe('tone', () => {
-  it('uses no emoji in the copy or project panels', () => {
+  it('uses no emoji in the copy', () => {
     const emoji = /(?!©)\p{Extended_Pictographic}/u
     expect(JSON.stringify(content)).not.toMatch(emoji)
-    expect(readFileSync('src/components/panels.tsx', 'utf8')).not.toMatch(emoji)
   })
 })

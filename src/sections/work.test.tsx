@@ -38,4 +38,10 @@ describe('Work', () => {
     const live = screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))
     expect(live).toEqual(['https://reposcout-1.onrender.com/', 'https://amazon-hackon.vercel.app/'])
   })
+
+  it('shows a screenshot of each project, linked to the demo or repo', () => {
+    render(<Work />)
+    for (const p of projects)
+      expect(screen.getByAltText(p.shot.alt).closest('a')).toHaveAttribute('href', p.live ?? p.repo)
+  })
 })

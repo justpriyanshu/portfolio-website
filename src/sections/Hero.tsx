@@ -13,13 +13,16 @@ function PhotoBubble({ src, className }: { src: string; className: string }) {
   )
 }
 
+// The lens roams the whole hero, so it can reach the notes around the name.
+const LENS_RANGE: [number, number] = [0, 100]
+
 export default function Hero() {
-  const { lensRef, onMove } = useLens()
+  const { lensRef, onMove } = useLens(LENS_RANGE)
   const name = site.first.toUpperCase()
   const [n1, n2] = site.notes
 
   return (
-    <section id="home" className="ca-grid relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden px-4 pb-12 pt-4 sm:pb-16">
+    <section id="home" onMouseMove={onMove} className="group/name ca-grid relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden px-4 pb-12 pt-4 sm:pb-16">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
         <Float className="absolute left-[12%] top-[68%]" amplitude={8} rotate={4} duration={5}>
           <PhotoBubble src={site.heroPhotos[0]} className="h-20 w-20 -rotate-6" />
@@ -30,7 +33,7 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto flex max-w-5xl flex-col items-center pt-1 text-center sm:pt-2">
-        <div className="group/name relative flex w-full flex-col items-center" onMouseMove={onMove}>
+        <div className="relative flex w-full flex-col items-center">
           <div className="flex flex-col items-center text-[var(--ca-ink)]">
             <p className="ca-hand text-2xl sm:text-3xl">my name is</p>
             <Scribble className="mt-1 h-3 w-20" />
@@ -88,8 +91,6 @@ export default function Hero() {
             <span className="h-3 w-3 rounded-full bg-[var(--ca-blue)]" />
             {site.status}
           </p>
-
-          <Lens lensRef={lensRef} group="name" />
         </div>
 
         {/* stickers inline below xl */}
@@ -116,6 +117,8 @@ export default function Hero() {
           Contact me
         </a>
       </div>
+
+      <Lens lensRef={lensRef} group="name" />
     </section>
   )
 }

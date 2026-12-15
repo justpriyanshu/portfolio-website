@@ -1,5 +1,5 @@
 import { coding, type Platform } from '../content'
-import { DropIn, FadeUp, LetterReveal, ScaleIn } from '../motion'
+import { DropIn, LetterReveal, ScaleIn } from '../motion'
 import { CornerTape, ExtLink } from '../components/atoms'
 import { ArrowIcon, Scribble } from '../components/icons'
 import { RatingChart } from '../components/RatingChart'
@@ -74,7 +74,6 @@ function PlatformCard({ p, i }: { p: Platform; i: number }) {
 }
 
 export default function Coding() {
-  const maxTopic = Math.max(...coding.topics.map((t) => t.count))
   return (
     <section id="coding" className="ca-grid scroll-mt-24 px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div className="mx-auto max-w-5xl">
@@ -102,22 +101,6 @@ export default function Coding() {
             <ScaleIn key={p.name} from={0.92} delay={(i % 2) * 0.07}><PlatformCard p={p} i={i} /></ScaleIn>
           ))}
         </div>
-
-        <FadeUp className="mx-auto mt-16 max-w-3xl">
-          <h3 className="ca-hand text-3xl text-[var(--ca-ink)] sm:text-4xl">what I practise most</h3>
-          <p className="mt-1 text-sm text-[var(--ca-ink)]/75">Problems solved per topic on LeetCode and GeeksforGeeks. One problem can count under several topics.</p>
-          <ul className="mt-6 flex flex-col gap-2.5">
-            {coding.topics.map((t) => (
-              <li key={t.label} className="grid grid-cols-[8.5rem_1fr] items-center gap-3 text-sm text-[var(--ca-ink)] sm:grid-cols-[11rem_1fr] sm:text-base">
-                <span className="text-right">{t.label}</span>
-                <span className="flex items-center gap-2 pr-9">
-                  <span className="h-5 rounded-r-[4px] bg-[var(--ca-blue)]" style={{ width: `${(t.count / maxTopic) * 100}%` }} />
-                  <span className="-mr-9 w-7 font-semibold tabular-nums">{t.count}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </FadeUp>
 
         <p className="mt-12 flex flex-wrap items-baseline justify-center gap-x-5 gap-y-3 text-center text-sm text-[var(--ca-ink)]/75">
           <span>Numbers as of {coding.asOf}</span>

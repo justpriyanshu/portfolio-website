@@ -2,7 +2,9 @@ import codolio from './data/codolio.json'
 
 export type Track = 'Software' | 'Data Science' | 'Quant'
 export type CardColor = 'blue' | 'ink' | 'yellow' | 'magenta' | 'green' | 'orange'
-export type Panel = 'terminal' | 'pipeline' | 'rag-table' | 'fraud-table' | 'vol-curve' | 'order-book'
+
+/** fit 'contain' keeps a whole chart in view; apps and terminals fill the frame from the top left. */
+export type Shot = { src: string; alt: string; credit?: string; fit?: 'contain'; dark?: boolean }
 
 export type Project = {
   title: string
@@ -13,7 +15,7 @@ export type Project = {
   repo: string
   live?: string
   color: CardColor
-  panel: Panel
+  shot: Shot & { label: string }
 }
 
 export type Org = {
@@ -21,7 +23,7 @@ export type Org = {
   repo: string
   logo: string
   site: string
-  shot: { src: string; alt: string; credit?: string }
+  shot: Shot
   blurb: string
   tags: [string, string]
   color: CardColor
@@ -181,7 +183,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/justpriyanshu/reposcout',
     live: 'https://reposcout-1.onrender.com/',
     color: 'blue',
-    panel: 'terminal',
+    shot: { src: asset('shots/reposcout.webp'), alt: 'RepoScout home page with tools to ask about code, find code and review a pull request', label: 'reposcout-1.onrender.com' },
   },
   {
     title: 'Second Life Commerce',
@@ -192,17 +194,17 @@ export const projects: Project[] = [
     repo: 'https://github.com/AnujNayak108/Second_Life_Commerce',
     live: 'https://amazon-hackon.vercel.app/',
     color: 'ink',
-    panel: 'pipeline',
+    shot: { src: asset('shots/second-life.webp'), alt: 'Second Life start page with returns desk, buyer and seller views', label: 'amazon-hackon.vercel.app' },
   },
   {
     title: 'PrecisionRAG',
     date: 'Oct 3, 2026',
-    blurb: 'Hybrid dense + BM25 search with cross-encoder reranking over 500K MS MARCO passages in Qdrant. MRR@10 went from 0.61 to 0.72 at 191 ms p95.',
+    blurb: 'Hybrid dense + BM25 search with cross-encoder reranking over 500K MS MARCO passages in Qdrant. MRR@10 went from 0.58 to 0.67 at 168 ms p95.',
     track: 'Data Science',
     tags: ['RAG', 'Retrieval'],
     repo: 'https://github.com/justpriyanshu/Precision-RAG',
     color: 'yellow',
-    panel: 'rag-table',
+    shot: { src: asset('shots/precision-rag.webp'), alt: 'PrecisionRAG results page comparing dense search with hybrid search and reranking', label: 'PrecisionRAG results' },
   },
   {
     title: 'Stacking & Blending for Fraud',
@@ -212,7 +214,7 @@ export const projects: Project[] = [
     tags: ['ML', 'Evaluation'],
     repo: 'https://github.com/justpriyanshu/Stacking-and-Blending-for-Financial-fraud-Detection',
     color: 'magenta',
-    panel: 'fraud-table',
+    shot: { src: asset('shots/fraud.webp'), alt: 'Chart of each model’s PR-AUC difference from LightGBM with bootstrap intervals', label: 'figB6_comparison.png', fit: 'contain' },
   },
   {
     title: 'Volatility Forecasting',
@@ -222,7 +224,7 @@ export const projects: Project[] = [
     tags: ['Risk', 'Time Series'],
     repo: 'https://github.com/justpriyanshu/Volatility-forecasting',
     color: 'green',
-    panel: 'vol-curve',
+    shot: { src: asset('shots/volatility.webp'), alt: 'Charts of simulated returns and of GARCH, EWMA and realized volatility', label: 'volatility_comparison.png', fit: 'contain' },
   },
   {
     title: 'Limit Order Book',
@@ -232,7 +234,7 @@ export const projects: Project[] = [
     tags: ['Microstructure', 'Python'],
     repo: 'https://github.com/justpriyanshu/Limit-order-Book',
     color: 'orange',
-    panel: 'order-book',
+    shot: { src: asset('shots/order-book.webp'), alt: 'Terminal output of the order book demo matching trades', label: 'demo.py', dark: true },
   },
 ]
 
@@ -317,15 +319,5 @@ export const coding = {
     { label: 'Easy', count: 71 },
     { label: 'Medium', count: 148 },
     { label: 'Hard', count: 12 },
-  ],
-  topics: [
-    { label: 'Arrays', count: 116 },
-    { label: 'Dynamic programming', count: 35 },
-    { label: 'Hash maps & sets', count: 34 },
-    { label: 'BFS', count: 27 },
-    { label: 'DFS', count: 26 },
-    { label: 'Strings', count: 25 },
-    { label: 'Two pointers', count: 22 },
-    { label: 'Binary search', count: 22 },
   ],
 }

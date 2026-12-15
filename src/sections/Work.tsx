@@ -2,7 +2,7 @@ import { projects } from '../content'
 import { DropIn, LetterReveal } from '../motion'
 import { FolderCard } from '../components/FolderCard'
 import { Scribble } from '../components/icons'
-import { ProjectPanel } from '../components/panels'
+import { SiteShot } from '../components/SiteShot'
 
 export default function Work() {
   return (
@@ -28,15 +28,15 @@ export default function Work() {
             i={i}
             n={projects.length}
             color={p.color}
-            // Six tabs are tight on small laptops, so "Project" drops to screen readers only there.
-            tab={<><span className="lg:max-xl:sr-only">Project </span>{String(i + 1).padStart(2, '0')}</>}
+            // Six tabs are tight on laptops, so "Project" drops to screen readers only there.
+            tab={<><span className="lg:max-[1400px]:sr-only">Project </span>{String(i + 1).padStart(2, '0')}</>}
             meta={`${p.date} · ${p.track}`}
             title={p.title}
             blurb={p.blurb}
             links={[{ label: 'View project', href: p.repo }, ...(p.live ? [{ label: 'Live demo', href: p.live }] : [])]}
             tags={p.tags}
           >
-            <ProjectPanel kind={p.panel} />
+            <SiteShot shot={p.shot} label={p.shot.label} href={p.live ?? p.repo} />
           </FolderCard>
         ))}
       </div>
