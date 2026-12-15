@@ -16,18 +16,12 @@ export type Project = {
   panel: Panel
 }
 
-export type PR = {
-  repo: string
-  number: number
-  title: string
-  url: string
-  status: 'merged' | 'review'
-}
-
 export type Org = {
   name: string
   repo: string
   logo: string
+  site: string
+  shot: { src: string; alt: string; credit?: string }
   blurb: string
   tags: [string, string]
   color: CardColor
@@ -40,6 +34,9 @@ export type Social = {
 }
 
 export type Skill = { label: string; color: string; emoji: [string, string]; dark: boolean }
+
+export type Tool = { name: string; logo: string }
+export type ToolGroup = { title: string; color: string; tools: Tool[] }
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 
@@ -83,16 +80,86 @@ export const skills: Skill[] = [
   { label: 'Software Engineering', color: 'var(--ca-yellow)', emoji: ['⚙️', '💻'], dark: false },
   { label: 'Machine Learning', color: 'var(--ca-green)', emoji: ['🤖', '🧠'], dark: true },
   { label: 'Quant Finance', color: 'var(--ca-magenta)', emoji: ['📈', '🎲'], dark: true },
-  { label: 'Retrieval & NLP', color: 'var(--ca-blue)', emoji: ['🔎', '📚'], dark: false },
+  { label: 'Retrieval & NLP', color: 'var(--ca-blue)', emoji: ['🔎', '📚'], dark: true },
   { label: 'Statistics', color: 'var(--ca-orange)', emoji: ['📊', '🧮'], dark: false },
   { label: 'Open Source', color: 'var(--ca-ink)', emoji: ['🌍', '🧩'], dark: true },
 ]
 
-export const stack: string[] = [
-  'Python', 'C++', 'C', 'SQL', 'TypeScript',
-  'FastAPI', 'Django', 'React', 'Node.js', 'AWS',
-  'PyTorch', 'scikit-learn', 'LightGBM', 'statsmodels',
-  'PostgreSQL', 'Qdrant', 'Docker', 'Git', 'GitHub Actions', 'Linux',
+const tool = (name: string, logo: string): Tool => ({ name, logo: asset(`logos/tech/${logo}.svg`) })
+
+export const toolbox: ToolGroup[] = [
+  {
+    title: 'Languages',
+    color: 'var(--ca-yellow)',
+    tools: [
+      tool('Python', 'python'),
+      tool('C++', 'cplusplus'),
+      tool('C', 'c'),
+      tool('TypeScript', 'typescript'),
+      tool('JavaScript', 'javascript'),
+      tool('SQL', 'sql'),
+    ],
+  },
+  {
+    title: 'Web & backend',
+    color: 'var(--ca-magenta)',
+    tools: [
+      tool('FastAPI', 'fastapi'),
+      tool('Django', 'django'),
+      tool('React', 'react'),
+      tool('Node.js', 'nodejs'),
+      tool('Express', 'express'),
+      tool('Tailwind CSS', 'tailwindcss'),
+    ],
+  },
+  {
+    title: 'Machine learning & AI',
+    color: 'var(--ca-green)',
+    tools: [
+      tool('PyTorch', 'pytorch'),
+      tool('scikit-learn', 'scikitlearn'),
+      tool('LightGBM', 'lightgbm'),
+      tool('Hugging Face', 'huggingface'),
+      tool('Ollama', 'ollama'),
+      tool('Qdrant', 'qdrant'),
+    ],
+  },
+  {
+    title: 'Data & statistics',
+    color: 'var(--ca-blue)',
+    tools: [
+      tool('pandas', 'pandas'),
+      tool('NumPy', 'numpy'),
+      tool('SciPy', 'scipy'),
+      tool('statsmodels', 'statsmodels'),
+      tool('Matplotlib', 'matplotlib'),
+      tool('Jupyter', 'jupyter'),
+    ],
+  },
+  {
+    title: 'Databases & cloud',
+    color: 'var(--ca-orange)',
+    tools: [
+      tool('PostgreSQL', 'postgresql'),
+      tool('SQLite', 'sqlite'),
+      tool('DynamoDB', 'dynamodb'),
+      tool('AWS', 'amazonwebservices'),
+      tool('Docker', 'docker'),
+      tool('Render', 'render'),
+    ],
+  },
+  {
+    title: 'Tools',
+    color: 'var(--ca-purple)',
+    tools: [
+      tool('Git', 'git'),
+      tool('GitHub Actions', 'githubactions'),
+      tool('Linux', 'linux'),
+      tool('pytest', 'pytest'),
+      tool('Vite', 'vitejs'),
+      tool('Qt 6', 'qt'),
+    ],
+  },
 ]
 
 export const education = [
@@ -171,6 +238,8 @@ export const orgs: Org[] = [
     name: 'Nominatim',
     repo: 'osm-search/Nominatim',
     logo: asset('logos/nominatim.png'),
+    site: 'https://nominatim.openstreetmap.org/',
+    shot: { src: asset('shots/nominatim.webp'), alt: 'Nominatim showing the Eiffel Tower outlined on a map', credit: '© OpenStreetMap contributors' },
     blurb: 'The search engine behind OpenStreetMap. I work on how places get their categories and ranks, and fixed structured postcode search.',
     tags: ['Python', 'PL/pgSQL'],
     color: 'blue',
@@ -179,6 +248,8 @@ export const orgs: Org[] = [
     name: 'Kiwix',
     repo: 'kiwix/kiwix-desktop',
     logo: asset('logos/kiwix.png'),
+    site: 'https://kiwix.org/',
+    shot: { src: asset('shots/kiwix.webp'), alt: 'Kiwix Desktop listing offline copies of Wikipedia to download' },
     blurb: 'An offline reader for Wikipedia and other sites. I worked on how it identifies itself to download servers and how it picks a text-to-speech voice.',
     tags: ['C++', 'Qt 6'],
     color: 'ink',
@@ -187,6 +258,8 @@ export const orgs: Org[] = [
     name: 'Photon',
     repo: 'komoot/photon',
     logo: asset('logos/komoot.png'),
+    site: 'https://photon.komoot.io/',
+    shot: { src: asset('shots/photon.webp'), alt: 'Photon suggesting places while Berlin is typed into its search box', credit: '© OpenStreetMap contributors' },
     blurb: 'An open-source geocoder for OpenStreetMap data. I connected it to the categories that Nominatim now stores.',
     tags: ['Java', 'Geocoding'],
     color: 'yellow',
@@ -195,27 +268,12 @@ export const orgs: Org[] = [
     name: '3D Model Repo',
     repo: 'fossgis/3dmr',
     logo: asset('logos/fossgis.png'),
+    site: 'https://3dmr.eu/',
+    shot: { src: asset('shots/3dmr.webp'), alt: '3D Model Repository home page with cards for building models' },
     blurb: 'A library of 3D models for OpenStreetMap. I made search filters work together and gave them a proper filter bar.',
     tags: ['Python', 'Django'],
     color: 'magenta',
   },
-]
-
-const pr = (repo: string, number: number, title: string, status: PR['status'] = 'merged'): PR => ({
-  repo, number, title, status, url: `https://github.com/${repo}/pull/${number}`,
-})
-
-export const prs: PR[] = [
-  pr('osm-search/Nominatim', 4177, 'Drop excluded highway and boundary categories before ranking'),
-  pr('osm-search/Nominatim', 4203, 'Add categories for all fallback tags like building and landuse'),
-  pr('osm-search/Nominatim', 4224, 'Fix joining of words in structured postcode search'),
-  pr('osm-search/Nominatim', 4260, 'Reset a linked place’s categories along with its name and extratags'),
-  pr('osm-search/Nominatim', 4262, 'Fix file extension of the waterways BDD feature file'),
-  pr('komoot/photon', 1151, 'Import categories from Nominatim’s categories column'),
-  pr('kiwix/kiwix-desktop', 1631, 'Set a libtorrent user agent for downloads'),
-  pr('kiwix/kiwix-desktop', 1636, 'Use the ZIM’s ISO 639-3 code directly for the TTS language', 'review'),
-  pr('fossgis/3dmr', 105, 'Combine query, tag and category filters in search; keep them across pages'),
-  pr('fossgis/3dmr', 106, 'Add a category and tag filter bar below the navbar'),
 ]
 
 /**

@@ -1,7 +1,41 @@
-import { education, site, skills, stack } from '../content'
+import { education, site, skills, toolbox } from '../content'
 import { DropIn, FadeUp, ScaleIn } from '../motion'
 import { CLIPS, CornerTape, DoodleBox, EmojiSquare, Polaroid, RaggedChip, Row } from '../components/atoms'
 import { Wave } from '../components/icons'
+
+function Toolbox() {
+  return (
+    <div className="mt-20 text-left sm:mt-24">
+      <FadeUp>
+        <p className="ca-hand text-center text-4xl text-[var(--ca-ink)] sm:text-5xl">my toolbox</p>
+      </FadeUp>
+      <div className="relative mt-8 bg-[var(--ca-yellow-soft)] px-4 py-10 shadow-[2px_6px_18px_rgba(17,18,18,0.18)] sm:px-8 sm:py-12 lg:px-10">
+        <CornerTape left="bg-[var(--ca-cyan)]/70" right="bg-[var(--ca-pink-soft)]/70" />
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+          {toolbox.map((g, i) => (
+            <FadeUp key={g.title} delay={0.06 * (i % 3)}>
+              <h3 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-[var(--ca-ink)]">
+                <span aria-hidden="true" className="h-4 w-4 shrink-0 -rotate-6" style={{ backgroundColor: g.color, clipPath: CLIPS[i % CLIPS.length] }} />
+                {g.title}
+              </h3>
+              <ul className="mt-4 grid grid-cols-3 gap-2.5">
+                {g.tools.map((t) => (
+                  <li
+                    key={t.name}
+                    className="flex flex-col items-center gap-2.5 bg-white px-0.5 pb-3 pt-4 text-center shadow-[1px_2px_4px_rgba(17,18,18,0.12)] transition-transform duration-200 ease-out hover:-translate-y-1 hover:-rotate-2 motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <img src={t.logo} alt="" loading="lazy" className="h-9 w-9 object-contain sm:h-10 sm:w-10" />
+                    <span className="text-xs font-semibold leading-tight tracking-tight text-[var(--ca-ink)]">{t.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </FadeUp>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function About() {
   const [p0, p1] = site.polaroids
@@ -47,35 +81,18 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-14 text-left lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-          <FadeUp>
-            <p className="ca-hand text-3xl text-[var(--ca-ink)] sm:text-4xl">my toolbox</p>
-            <div className="relative mt-6 -rotate-1 bg-[var(--ca-yellow-soft)] p-6 pt-8 shadow-[2px_6px_18px_rgba(17,18,18,0.18)]">
-              <CornerTape left="bg-[var(--ca-cyan)]/70" right="bg-[var(--ca-pink-soft)]/70" />
-              <ul className="flex flex-wrap gap-2">
-                {stack.map((t) => (
-                  <li
-                    key={t}
-                    className="ca-mono bg-white px-3 pb-1.5 pt-2 text-sm font-bold uppercase tracking-wide text-[var(--ca-ink)] [clip-path:polygon(0_28%,12%_0,100%_0,100%_100%,0_100%)]"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeUp>
+        <Toolbox />
 
-          <div>
-            <FadeUp>
-              <p className="ca-hand text-3xl text-[var(--ca-ink)] sm:text-4xl">where I study</p>
-            </FadeUp>
-            <div className="mt-4">
-              {education.map((e, i) => (
-                <FadeUp key={e.title} delay={0.05 * i}>
-                  <Row title={e.title} sub={e.place} badge={e.period} />
-                </FadeUp>
-              ))}
-            </div>
+        <div className="mx-auto mt-20 max-w-3xl text-left sm:mt-24">
+          <FadeUp>
+            <p className="ca-hand text-3xl text-[var(--ca-ink)] sm:text-4xl">where I study</p>
+          </FadeUp>
+          <div className="mt-4">
+            {education.map((e, i) => (
+              <FadeUp key={e.title} delay={0.05 * i}>
+                <Row title={e.title} sub={e.place} badge={e.period} />
+              </FadeUp>
+            ))}
           </div>
         </div>
       </div>

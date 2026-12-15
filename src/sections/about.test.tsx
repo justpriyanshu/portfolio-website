@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import About from './About'
-import { skills, stack, education } from '../content'
+import { skills, toolbox, education } from '../content'
 
 describe('About', () => {
   it('shows every skill chip', () => {
@@ -9,9 +9,15 @@ describe('About', () => {
     for (const s of skills) expect(screen.getByText(s.label)).toBeInTheDocument()
   })
 
-  it('lists the full tech stack', () => {
+  it('groups the toolbox by area, with a logo on every tool', () => {
     render(<About />)
-    for (const t of stack) expect(screen.getByText(t)).toBeInTheDocument()
+    for (const g of toolbox) {
+      const group = screen.getByRole('heading', { name: g.title }).parentElement!
+      for (const t of g.tools) {
+        const item = within(group).getByText(t.name).closest('li')!
+        expect(item.querySelector('img')).toHaveAttribute('src', t.logo)
+      }
+    }
   })
 
   it('has three education rows with period badges', () => {

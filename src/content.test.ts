@@ -1,6 +1,7 @@
+import { existsSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import * as content from './content'
-import { projects, prs, socials, education, coding } from './content'
+import { orgs, projects, toolbox, socials, education, coding } from './content'
 
 describe('projects', () => {
   it('has six projects, two per track, in track order', () => {
@@ -10,26 +11,10 @@ describe('projects', () => {
   })
 })
 
-describe('open-source PRs', () => {
-  it('lists exactly the 10 contributions shown with PR urls', () => {
-    const ids = prs.map((p) => `${p.repo}#${p.number}`).sort()
-    expect(ids).toEqual([
-      'fossgis/3dmr#105',
-      'fossgis/3dmr#106',
-      'kiwix/kiwix-desktop#1631',
-      'kiwix/kiwix-desktop#1636',
-      'komoot/photon#1151',
-      'osm-search/Nominatim#4177',
-      'osm-search/Nominatim#4203',
-      'osm-search/Nominatim#4224',
-      'osm-search/Nominatim#4260',
-      'osm-search/Nominatim#4262',
-    ])
-    for (const p of prs) expect(p.url).toBe(`https://github.com/${p.repo}/pull/${p.number}`)
-  })
-
-  it('marks only kiwix #1636 as in review', () => {
-    expect(prs.filter((p) => p.status === 'review').map((p) => p.number)).toEqual([1636])
+describe('image assets', () => {
+  it('has a file in public/ for every tool logo and project screenshot', () => {
+    const files = [...toolbox.flatMap((g) => g.tools.map((t) => t.logo)), ...orgs.flatMap((o) => [o.logo, o.shot.src])]
+    for (const f of files) expect(existsSync(`public/${f.replace(/^\.?\//, '')}`), f).toBe(true)
   })
 })
 

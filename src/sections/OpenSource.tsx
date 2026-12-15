@@ -1,34 +1,37 @@
-import { orgs, prs, type Org, type PR } from '../content'
+import { orgs, type Org } from '../content'
 import { LetterReveal } from '../motion'
 import { ExtLink } from '../components/atoms'
 import { FolderCard } from '../components/FolderCard'
-import { Scribble } from '../components/icons'
+import { ArrowIcon, Scribble } from '../components/icons'
 
 const GITHUB = 'https://github.com'
 
-function PullRequests({ org, list }: { org: Org; list: PR[] }) {
+/** The project's own site or app, in a small browser-style frame that links to it. */
+function SiteShot({ org }: { org: Org }) {
+  const host = new URL(org.site).host
   return (
-    <div className="flex h-full w-full flex-col p-4 tall:sm:p-6">
-      <p className="ca-mono flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[var(--ca-ink)]/75">
-        <img src={org.logo} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded-md bg-white object-cover" />
-        <span className="min-w-0 break-words">{org.repo}</span>
-      </p>
-      <ul className="flex flex-1 flex-col justify-center pt-2">
-        {list.map((p) => (
-          <li key={p.number} className="border-b border-[var(--ca-ink)]/15 last:border-b-0">
-            <ExtLink href={p.url} className="group/pr flex items-start justify-between gap-3 py-1.5 focus-visible:outline-2 focus-visible:outline-[var(--ca-blue)] max-lg:py-3 tall:py-3">
-              <span className="min-w-0 text-sm font-semibold leading-snug text-[var(--ca-ink)] underline-offset-4 group-hover/pr:underline xl:tall:text-base">{p.title}</span>
-              <span className="ca-mono flex shrink-0 flex-col items-end gap-1 text-xs leading-none text-[var(--ca-ink)]/75">
-                <span className={`px-2 py-1 text-[11px] font-bold uppercase tracking-wider ${p.status === 'merged' ? 'bg-[var(--ca-mint)] text-[var(--ca-ink)]' : 'bg-[var(--ca-blue)] text-white'}`}>
-                  {p.status === 'merged' ? 'merged' : 'in review'}
-                </span>
-                #{p.number}
-              </span>
-            </ExtLink>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ExtLink
+      href={org.site}
+      aria-label={`Visit ${host}`}
+      className="group/shot absolute inset-0 flex flex-col focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[var(--ca-blue)]"
+    >
+      <span className="flex shrink-0 items-center gap-2.5 border-b-2 border-[var(--ca-ink)] bg-white px-4 py-2.5">
+        <img src={org.logo} alt="" loading="lazy" className="h-6 w-6 shrink-0 rounded object-cover" />
+        <span className="ca-mono min-w-0 truncate text-xs font-bold tracking-wide text-[var(--ca-ink)] underline-offset-4 group-hover/shot:underline sm:text-sm">{host}</span>
+        <ArrowIcon className="ml-auto h-4 w-4 shrink-0" />
+      </span>
+      <span className="relative min-h-0 flex-1 overflow-hidden">
+        <img
+          src={org.shot.src}
+          alt={org.shot.alt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.03] motion-reduce:transition-none"
+        />
+        {org.shot.credit && (
+          <span className="absolute bottom-0 right-0 bg-white/90 px-1.5 py-0.5 text-[11px] text-[var(--ca-ink)]">{org.shot.credit}</span>
+        )}
+      </span>
+    </ExtLink>
   )
 }
 
@@ -45,9 +48,7 @@ export default function OpenSource() {
         </span>
       </div>
       <div className="flex flex-col gap-16 px-4 sm:px-8 lg:gap-[12vh] lg:px-20">
-        {orgs.map((o, i) => {
-          const list = prs.filter((p) => p.repo === o.repo)
-          return (
+        {orgs.map((o, i) => (
             <FolderCard
               key={o.repo}
               i={i}
@@ -63,10 +64,9 @@ export default function OpenSource() {
               ]}
               tags={o.tags}
             >
-              <PullRequests org={o} list={list} />
+              <SiteShot org={o} />
             </FolderCard>
-          )
-        })}
+        ))}
       </div>
     </section>
   )

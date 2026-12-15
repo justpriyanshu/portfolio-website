@@ -60,7 +60,7 @@ export const CLIPS = [
 export function RaggedChip({ label, color, dark, clip }: { label: string; color: string; dark: boolean; clip: string }) {
   return (
     <span
-      className={`inline-flex h-14 items-center px-6 text-2xl font-semibold tracking-tight sm:h-[4.5rem] sm:px-8 sm:text-3xl ${dark ? 'text-white' : 'text-[var(--ca-ink)]'}`}
+      className={`inline-flex h-14 items-center whitespace-nowrap px-5 text-xl font-semibold tracking-tight sm:h-[4.5rem] sm:px-8 sm:text-3xl ${dark ? 'text-white' : 'text-[var(--ca-ink)]'}`}
       style={{ backgroundColor: color, clipPath: clip }}
     >
       {label}
