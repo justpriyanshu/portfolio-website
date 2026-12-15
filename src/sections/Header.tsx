@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { site, socials } from '../content'
 import { SocialButton } from '../components/atoms'
-import { DiamondIcon, GridIcon, HeartIcon, MenuIcon, PersonIcon, Smiley, StarIcon } from '../components/icons'
+import { BoltIcon, DiamondIcon, GridIcon, HeartIcon, MenuIcon, PersonIcon, Smiley, StarIcon } from '../components/icons'
 
 export const NAV = [
   { id: 'home', label: 'Home', Icon: StarIcon },
   { id: 'about', label: 'About', Icon: PersonIcon },
   { id: 'work', label: 'Work', Icon: GridIcon },
   { id: 'opensource', label: 'Open Source', Icon: DiamondIcon },
+  { id: 'coding', label: 'CP & DSA', Icon: BoltIcon },
 ] as const
 
 /** Tracks which section is under the header. */
@@ -31,7 +32,7 @@ function useActiveSection(ids: readonly string[]) {
 }
 
 const NAV_LINK =
-  'ca-mono flex items-center justify-center gap-2.5 px-5 py-4 text-sm font-bold uppercase leading-none tracking-widest text-[var(--ca-ink)] transition-colors'
+  'ca-mono flex items-center justify-center gap-2.5 whitespace-nowrap px-5 py-4 text-sm font-bold uppercase leading-none tracking-widest lg:gap-2 lg:px-2.5 lg:tracking-wide xl:gap-2.5 xl:px-5 xl:tracking-widest text-[var(--ca-ink)] transition-colors'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -44,7 +45,7 @@ export default function Header() {
           <a aria-label={site.name} className="flex items-center pr-2" href="#home">
             <Smiley className="h-7 w-7" />
           </a>
-          <nav aria-label="Primary" className="hidden items-stretch md:flex">
+          <nav aria-label="Primary" className="hidden items-stretch lg:flex">
             {NAV.map(({ id, label, Icon }) => (
               <a
                 key={id}
@@ -75,7 +76,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
-            className="flex h-11 w-11 items-center justify-center border-2 border-[var(--ca-ink)] bg-[var(--ca-surface)] md:hidden"
+            className="flex h-11 w-11 items-center justify-center border-2 border-[var(--ca-ink)] bg-[var(--ca-surface)] lg:hidden"
           >
             <MenuIcon className="h-5 w-5 text-[var(--ca-ink)]" />
           </button>
@@ -88,7 +89,7 @@ export default function Header() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="absolute inset-x-0 top-full z-50 flex flex-col border-b-2 border-[var(--ca-ink)] bg-[var(--ca-surface)] p-2 md:hidden"
+              className="absolute inset-x-0 top-full z-50 flex flex-col border-b-2 border-[var(--ca-ink)] bg-[var(--ca-surface)] p-2 lg:hidden"
             >
               {[...NAV, { id: 'contact', label: 'Contact', Icon: HeartIcon }].map(({ id, label, Icon }) => (
                 <a

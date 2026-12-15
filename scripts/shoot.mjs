@@ -27,6 +27,11 @@ for (const w of widths) {
   const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
   if (sw > iw) { failed = true; console.log(`FAIL ${w}px: horizontal overflow scrollWidth=${sw} > ${iw}`) }
   else console.log(`ok ${w}px: no horizontal overflow`)
+  // header controls must be fully on screen (the root's overflow-x-clip hides this from scrollWidth)
+  const headerCut = await page.$$eval('header a, header button', (els) => els.filter((e) => e.offsetParent !== null).map((e) => [e.textContent || e.ariaLabel, Math.round(e.getBoundingClientRect().right)]).filter(([, r]) => r > innerWidth))
+  if (headerCut.length) { failed = true; console.log(`FAIL ${w}px: header cut off ${JSON.stringify(headerCut)}`) }
+  const codingCut = await page.$$eval('#coding *', (els) => els.filter((e) => !e.closest('.sr-only') && e.getBoundingClientRect().right > innerWidth + 1).length)
+  if (codingCut) { failed = true; console.log(`FAIL ${w}px: ${codingCut} coding elements off screen`) }
   // project panels must not clip their content
   const clipped = await page.$$eval('[data-panel]', (els) => els.map((e, i) => [i + 1, e.scrollHeight - e.clientHeight]).filter(([, d]) => d > 1))
   if (clipped.length) { failed = true; console.log(`FAIL ${w}px: panels clipped (panel, px) ${JSON.stringify(clipped)}`) }

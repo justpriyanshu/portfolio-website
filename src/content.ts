@@ -1,3 +1,5 @@
+import codolio from './data/codolio.json'
+
 export type Track = 'Software' | 'Data Science' | 'Quant'
 export type CardColor = 'blue' | 'ink' | 'yellow' | 'magenta' | 'green' | 'orange'
 export type Panel = 'terminal' | 'pipeline' | 'rag-table' | 'fraud-table' | 'vol-curve' | 'order-book'
@@ -183,3 +185,54 @@ export const prs: PR[] = [
   pr('KartikeyG-world/pycode-intelligence-workbench', 155, 'Preserve deferred execution for async generators in the call graph'),
   pr('KartikeyG-world/pycode-intelligence-workbench', 156, 'Add safe deletion controls to the analysis history drawer'),
 ]
+
+/**
+ * Problem-solving stats. Snapshot of https://codolio.com/profile/priyanshu3011;
+ * per-platform numbers and contest history live in data/codolio.json.
+ */
+export type Contest = { t: number; rating: number; name: string }
+export type Platform = {
+  name: string
+  url: string
+  handle: string
+  color: string
+  solved: number
+  rating: number | null
+  max: number | null
+  history: Contest[]
+}
+
+const platform = (name: string, url: string, color: string, d: (typeof codolio)[keyof typeof codolio]): Platform => ({
+  name, url, color, handle: d.handle, solved: d.solved, rating: d.rating, max: d.max, history: d.history,
+})
+
+export const coding = {
+  asOf: '15 Dec 2026',
+  profile: 'https://codolio.com/profile/priyanshu3011',
+  solved: 646,
+  contests: 88,
+  activeDays: 299,
+  maxStreak: 24,
+  platforms: [
+    platform('Codeforces', 'https://codeforces.com/profile/Priyanshu3011', 'var(--ca-cyan)', codolio.codeforces),
+    platform('LeetCode', 'https://leetcode.com/u/Priyanshu3011', 'var(--ca-yellow-soft)', codolio.leetcode),
+    platform('CodeChef', 'https://www.codechef.com/users/priyanshu3011', 'var(--ca-mint)', codolio.codechef),
+    platform('GeeksforGeeks', 'https://www.geeksforgeeks.org/user/priyanshur11ds', 'var(--ca-pink-soft)', codolio.geeksforgeeks),
+  ],
+  // LeetCode + GeeksforGeeks, as Codolio groups them
+  difficulty: [
+    { label: 'Easy', count: 71 },
+    { label: 'Medium', count: 148 },
+    { label: 'Hard', count: 12 },
+  ],
+  topics: [
+    { label: 'Arrays', count: 116 },
+    { label: 'Dynamic programming', count: 35 },
+    { label: 'Hash maps & sets', count: 34 },
+    { label: 'BFS', count: 27 },
+    { label: 'DFS', count: 26 },
+    { label: 'Strings', count: 25 },
+    { label: 'Two pointers', count: 22 },
+    { label: 'Binary search', count: 22 },
+  ],
+}

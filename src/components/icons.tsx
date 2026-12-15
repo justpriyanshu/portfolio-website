@@ -66,7 +66,7 @@ export const SparkleIcon = ({ className }: P) => (
   </svg>
 )
 export const BoltIcon = ({ className }: P) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="currentColor" stroke="#ffffff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" className={`overflow-visible [filter:drop-shadow(1px_1.5px_0_rgba(25,21,16,0.28))] ${className ?? ''}`} aria-hidden="true">
     <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
   </svg>
 )

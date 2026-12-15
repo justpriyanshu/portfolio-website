@@ -9,7 +9,7 @@ describe('Header', () => {
     render(<Header />)
     const nav = screen.getByRole('navigation', { name: 'Primary' })
     const hrefs = within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual(['#home', '#about', '#work', '#opensource'])
+    expect(hrefs).toEqual(['#home', '#about', '#work', '#opensource', '#coding'])
     expect(screen.getAllByRole('link', { name: /contact/i })[0]).toHaveAttribute('href', '#contact')
   })
 

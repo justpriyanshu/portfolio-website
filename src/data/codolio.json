@@ -1,0 +1,489 @@
+{
+ "codeforces": {
+  "handle": "Priyanshu3011",
+  "rating": 1385,
+  "max": 1434,
+  "solved": 341,
+  "basic": null,
+  "easy": null,
+  "medium": null,
+  "hard": null,
+  "history": [
+   {
+    "t": 1707238800,
+    "rating": 367,
+    "name": "Codeforces Round 923 (Div. 3)"
+   },
+   {
+    "t": 1710175800,
+    "rating": 600,
+    "name": "Codeforces Round 933 (Div. 3)"
+   },
+   {
+    "t": 1715963700,
+    "rating": 909,
+    "name": "Codeforces Round 945 (Div. 2)"
+   },
+   {
+    "t": 1716223800,
+    "rating": 944,
+    "name": "Codeforces Round 946 (Div. 3)"
+   },
+   {
+    "t": 1716658500,
+    "rating": 1035,
+    "name": "Codeforces Round 947 (Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1716741300,
+    "rating": 1019,
+    "name": "Codeforces Round 948 (Div. 2)"
+   },
+   {
+    "t": 1717086900,
+    "rating": 929,
+    "name": "Educational Codeforces Round 166 (Rated for Div. 2)"
+   },
+   {
+    "t": 1717157100,
+    "rating": 957,
+    "name": "Codeforces Round 949 (Div. 2)"
+   },
+   {
+    "t": 1717691700,
+    "rating": 920,
+    "name": "Codeforces Round 951 (Div. 2)"
+   },
+   {
+    "t": 1717954500,
+    "rating": 920,
+    "name": "Codeforces Global Round 26"
+   },
+   {
+    "t": 1718125500,
+    "rating": 876,
+    "name": "Codeforces Round 952 (Div. 4)"
+   },
+   {
+    "t": 1718535900,
+    "rating": 887,
+    "name": "Codeforces Round 953 (Div. 2)"
+   },
+   {
+    "t": 1719162300,
+    "rating": 866,
+    "name": "Codeforces Round 954 (Div. 3)"
+   },
+   {
+    "t": 1719768900,
+    "rating": 948,
+    "name": "EPIC Institute of Technology Round Summer 2024 (Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1720371000,
+    "rating": 1005,
+    "name": "Codeforces Round 956 (Div. 2) and ByteRace 2024"
+   },
+   {
+    "t": 1720716600,
+    "rating": 1010,
+    "name": "Codeforces Round 957 (Div. 3)"
+   },
+   {
+    "t": 1721061300,
+    "rating": 1018,
+    "name": "Codeforces Round 958 (Div. 2)"
+   },
+   {
+    "t": 1721320500,
+    "rating": 965,
+    "name": "Codeforces Round 959 sponsored by NEAR (Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1721493300,
+    "rating": 1045,
+    "name": "Codeforces Round 960 (Div. 2)"
+   },
+   {
+    "t": 1721752500,
+    "rating": 1120,
+    "name": "Codeforces Round 961 (Div. 2)"
+   },
+   {
+    "t": 1722188100,
+    "rating": 1153,
+    "name": "Pinely Round 4 (Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1722789300,
+    "rating": 1157,
+    "name": "Codeforces Round 963 (Div. 2)"
+   },
+   {
+    "t": 1723307700,
+    "rating": 1145,
+    "name": "Codeforces Round 965 (Div. 2)"
+   },
+   {
+    "t": 1727631300,
+    "rating": 1139,
+    "name": "Codeforces Round 976 (Div. 2) and Divide By Zero 9.0"
+   },
+   {
+    "t": 1728855300,
+    "rating": 1208,
+    "name": "Codeforces Round 978 (Div. 2)"
+   },
+   {
+    "t": 1728923700,
+    "rating": 1138,
+    "name": "Educational Codeforces Round 170 (Rated for Div. 2)"
+   },
+   {
+    "t": 1729354800,
+    "rating": 1200,
+    "name": "Codeforces Round 979 (Div. 2)"
+   },
+   {
+    "t": 1729422300,
+    "rating": 1165,
+    "name": "Codeforces Round 980 (Div. 2)"
+   },
+   {
+    "t": 1729788600,
+    "rating": 1249,
+    "name": "Codeforces Round 981 (Div. 3)"
+   },
+   {
+    "t": 1729960500,
+    "rating": 1246,
+    "name": "Codeforces Round 982 (Div. 2)"
+   },
+   {
+    "t": 1730050500,
+    "rating": 1219,
+    "name": "Codeforces Global Round 27"
+   },
+   {
+    "t": 1730133300,
+    "rating": 1188,
+    "name": "Educational Codeforces Round 171 (Rated for Div. 2)"
+   },
+   {
+    "t": 1730566200,
+    "rating": 1193,
+    "name": "Codeforces Round 984 (Div. 3)"
+   },
+   {
+    "t": 1731173700,
+    "rating": 1202,
+    "name": "Refact.ai Match 1 (Codeforces Round 985)"
+   },
+   {
+    "t": 1731260100,
+    "rating": 1113,
+    "name": "Codeforces Round 986 (Div. 2)"
+   },
+   {
+    "t": 1731862200,
+    "rating": 1101,
+    "name": "Codeforces Round 988 (Div. 3)"
+   },
+   {
+    "t": 1733157300,
+    "rating": 1183,
+    "name": "Educational Codeforces Round 172 (Rated for Div. 2)"
+   },
+   {
+    "t": 1733417400,
+    "rating": 1225,
+    "name": "Codeforces Round 991 (Div. 3)"
+   },
+   {
+    "t": 1733675700,
+    "rating": 1176,
+    "name": "Codeforces Round 992 (Div. 2)"
+   },
+   {
+    "t": 1734281400,
+    "rating": 1221,
+    "name": "Codeforces Round 993 (Div. 4)"
+   },
+   {
+    "t": 1734629700,
+    "rating": 1207,
+    "name": "Codeforces Global Round 28"
+   },
+   {
+    "t": 1734712500,
+    "rating": 1233,
+    "name": "Codeforces Round 994 (Div. 2)"
+   },
+   {
+    "t": 1734886200,
+    "rating": 1254,
+    "name": "Codeforces Round 995 (Div. 3)"
+   },
+   {
+    "t": 1735407300,
+    "rating": 1261,
+    "name": "Good Bye 2024: 2025 is NEAR"
+   },
+   {
+    "t": 1736010300,
+    "rating": 1262,
+    "name": "Hello 2025"
+   },
+   {
+    "t": 1737394500,
+    "rating": 1197,
+    "name": "IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1737911100,
+    "rating": 1239,
+    "name": "Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1738514100,
+    "rating": 1257,
+    "name": "Codeforces Round 1002 (Div. 2)"
+   },
+   {
+    "t": 1739119800,
+    "rating": 1271,
+    "name": "Codeforces Round 1003 (Div. 4)"
+   },
+   {
+    "t": 1739291700,
+    "rating": 1297,
+    "name": "Codeforces Round 1004 (Div. 2)"
+   },
+   {
+    "t": 1740502200,
+    "rating": 1257,
+    "name": "Codeforces Round 1006 (Div. 3)"
+   },
+   {
+    "t": 1740761400,
+    "rating": 1262,
+    "name": "Codeforces Round 1007 (Div. 2)"
+   },
+   {
+    "t": 1741626900,
+    "rating": 1263,
+    "name": "Codeforces Round 1008 (Div. 2)"
+   },
+   {
+    "t": 1742661300,
+    "rating": 1301,
+    "name": "Codeforces Round 1011 (Div. 2)"
+   },
+   {
+    "t": 1742921400,
+    "rating": 1333,
+    "name": "Codeforces Round 1013 (Div. 3)"
+   },
+   {
+    "t": 1743266100,
+    "rating": 1346,
+    "name": "Codeforces Round 1014 (Div. 2)"
+   },
+   {
+    "t": 1743698100,
+    "rating": 1294,
+    "name": "Educational Codeforces Round 177 (Rated for Div. 2)"
+   },
+   {
+    "t": 1744131000,
+    "rating": 1274,
+    "name": "Codeforces Round 1016 (Div. 3)"
+   },
+   {
+    "t": 1744566600,
+    "rating": 1326,
+    "name": "Codeforces Round 1017 (Div. 4)"
+   },
+   {
+    "t": 1746463800,
+    "rating": 1414,
+    "name": "Codeforces Round 1023 (Div. 2)"
+   },
+   {
+    "t": 1749401400,
+    "rating": 1409,
+    "name": "Codeforces Round 1029 (Div. 3)"
+   },
+   {
+    "t": 1749746100,
+    "rating": 1378,
+    "name": "Codeforces Round 1030 (Div. 2)"
+   },
+   {
+    "t": 1750179000,
+    "rating": 1386,
+    "name": "Codeforces Round 1032 (Div. 3)"
+   },
+   {
+    "t": 1750523700,
+    "rating": 1344,
+    "name": "Codeforces Round 1033 (Div. 2) and CodeNite 2025"
+   },
+   {
+    "t": 1751388600,
+    "rating": 1385,
+    "name": "Codeforces Round 1034 (Div. 3)"
+   },
+   {
+    "t": 1752771000,
+    "rating": 1400,
+    "name": "Codeforces Round 1037 (Div. 3)"
+   },
+   {
+    "t": 1753202100,
+    "rating": 1384,
+    "name": "Educational Codeforces Round 181 (Rated for Div. 2)"
+   },
+   {
+    "t": 1753634100,
+    "rating": 1434,
+    "name": "Codeforces Round 1039 (Div. 2)"
+   },
+   {
+    "t": 1754844600,
+    "rating": 1425,
+    "name": "Codeforces Round 1042 (Div. 3)"
+   },
+   {
+    "t": 1755795000,
+    "rating": 1366,
+    "name": "Codeforces Round 1043 (Div. 3)"
+   },
+   {
+    "t": 1756226100,
+    "rating": 1338,
+    "name": "Codeforces Round 1045 (Div. 2)"
+   },
+   {
+    "t": 1757263800,
+    "rating": 1341,
+    "name": "Codeforces Round 1047 (Div. 3)"
+   },
+   {
+    "t": 1757435700,
+    "rating": 1295,
+    "name": "Codeforces Round 1049 (Div. 2)"
+   },
+   {
+    "t": 1757782200,
+    "rating": 1292,
+    "name": "Codeforces Round 1050 (Div. 4)"
+   },
+   {
+    "t": 1758389700,
+    "rating": 1366,
+    "name": "Codeforces Global Round 29 (Div. 1 + Div. 2)"
+   },
+   {
+    "t": 1758819000,
+    "rating": 1401,
+    "name": "Codeforces Round 1054 (Div. 3)"
+   },
+   {
+    "t": 1759768500,
+    "rating": 1385,
+    "name": "Educational Codeforces Round 183 (Rated for Div. 2)"
+   }
+  ]
+ },
+ "codechef": {
+  "handle": "priyanshu3011",
+  "rating": 1774,
+  "max": 1774,
+  "solved": 61,
+  "basic": null,
+  "easy": null,
+  "medium": null,
+  "hard": null,
+  "history": [
+   {
+    "t": 1733270400,
+    "rating": 1323,
+    "name": "Starters 163 (Rated)"
+   },
+   {
+    "t": 1742947200,
+    "rating": 1554,
+    "name": "Starters 179 (Rated)"
+   },
+   {
+    "t": 1751414400,
+    "rating": 1614,
+    "name": "Starters 193 (Rated)"
+   },
+   {
+    "t": 1753228800,
+    "rating": 1707,
+    "name": "Starters 196 (Rated)"
+   },
+   {
+    "t": 1766534400,
+    "rating": 1774,
+    "name": "Starters 218 (Rated)"
+   }
+  ]
+ },
+ "leetcode": {
+  "handle": "Priyanshu3011",
+  "rating": 1670,
+  "max": 1685,
+  "solved": 155,
+  "basic": null,
+  "easy": 49,
+  "medium": 96,
+  "hard": 10,
+  "history": [
+   {
+    "t": 1749954600,
+    "rating": 1604,
+    "name": "Weekly Contest 454"
+   },
+   {
+    "t": 1751769000,
+    "rating": 1532,
+    "name": "Weekly Contest 457"
+   },
+   {
+    "t": 1759631400,
+    "rating": 1615,
+    "name": "Weekly Contest 470"
+   },
+   {
+    "t": 1760193000,
+    "rating": 1685,
+    "name": "Biweekly Contest 167"
+   },
+   {
+    "t": 1785594600,
+    "rating": 1685,
+    "name": "Biweekly Contest 188"
+   },
+   {
+    "t": 1786804200,
+    "rating": 1670,
+    "name": "Biweekly Contest 189"
+   }
+  ]
+ },
+ "geeksforgeeks": {
+  "handle": "priyanshur11ds",
+  "rating": null,
+  "max": null,
+  "solved": 89,
+  "basic": 13,
+  "easy": 22,
+  "medium": 52,
+  "hard": 2,
+  "history": []
+ }
+}
