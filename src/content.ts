@@ -289,7 +289,7 @@ export const orgs: Org[] = [
 
 /**
  * Problem-solving stats. Snapshot of https://codolio.com/profile/priyanshu3011;
- * per-platform numbers and contest history live in data/codolio.json.
+ * the numbers live in data/codolio.json. Refresh them with `npm run codolio`.
  */
 export type Contest = { t: number; rating: number; name: string }
 export type Platform = {
@@ -303,27 +303,32 @@ export type Platform = {
   history: Contest[]
 }
 
-const platform = (name: string, url: string, color: string, d: (typeof codolio)[keyof typeof codolio]): Platform => ({
+const platform = (name: string, url: string, color: string, d: (typeof codolio.platforms)[keyof typeof codolio.platforms]): Platform => ({
   name, url, color, handle: d.handle, solved: d.solved, rating: d.rating, max: d.max, history: d.history,
 })
 
+const { leetcode, geeksforgeeks } = codolio.platforms
+const sum = (of: (p: (typeof codolio.platforms)[keyof typeof codolio.platforms]) => number) =>
+  Object.values(codolio.platforms).reduce((n, p) => n + of(p), 0)
+const dsa = (level: 'easy' | 'medium' | 'hard') => leetcode[level] + geeksforgeeks[level]
+
 export const coding = {
-  asOf: '15 Dec 2026',
+  asOf: codolio.asOf,
   profile: 'https://codolio.com/profile/priyanshu3011',
-  solved: 646,
-  contests: 88,
-  activeDays: 299,
-  maxStreak: 24,
+  solved: sum((p) => p.solved),
+  contests: sum((p) => p.history.length),
+  activeDays: codolio.activeDays,
+  maxStreak: codolio.maxStreak,
   platforms: [
-    platform('Codeforces', 'https://codeforces.com/profile/Priyanshu3011', 'var(--ca-cyan)', codolio.codeforces),
-    platform('LeetCode', 'https://leetcode.com/u/Priyanshu3011', 'var(--ca-yellow-soft)', codolio.leetcode),
-    platform('CodeChef', 'https://www.codechef.com/users/priyanshu3011', 'var(--ca-mint)', codolio.codechef),
-    platform('GeeksforGeeks', 'https://www.geeksforgeeks.org/user/priyanshur11ds', 'var(--ca-pink-soft)', codolio.geeksforgeeks),
+    platform('Codeforces', 'https://codeforces.com/profile/Priyanshu3011', 'var(--ca-cyan)', codolio.platforms.codeforces),
+    platform('LeetCode', 'https://leetcode.com/u/Priyanshu3011', 'var(--ca-yellow-soft)', codolio.platforms.leetcode),
+    platform('CodeChef', 'https://www.codechef.com/users/priyanshu3011', 'var(--ca-mint)', codolio.platforms.codechef),
+    platform('GeeksforGeeks', 'https://www.geeksforgeeks.org/user/priyanshur11ds', 'var(--ca-pink-soft)', codolio.platforms.geeksforgeeks),
   ],
   // LeetCode + GeeksforGeeks, as Codolio groups them
   difficulty: [
-    { label: 'Easy', count: 71 },
-    { label: 'Medium', count: 148 },
-    { label: 'Hard', count: 12 },
+    { label: 'Easy', count: dsa('easy') },
+    { label: 'Medium', count: dsa('medium') },
+    { label: 'Hard', count: dsa('hard') },
   ],
 }

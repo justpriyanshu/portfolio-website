@@ -31,6 +31,6 @@ describe('Coding', () => {
 
   it('says when the numbers were taken', () => {
     render(<Coding />)
-    expect(screen.getByText(/15 Dec 2026/)).toBeInTheDocument()
+    expect(screen.getByText(`Numbers as of ${coding.asOf}`)).toBeInTheDocument()
   })
 })
