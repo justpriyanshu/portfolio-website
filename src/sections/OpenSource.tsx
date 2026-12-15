@@ -1,5 +1,5 @@
 import { orgs, prs, type Org, type PR } from '../content'
-import { DropIn, LetterReveal } from '../motion'
+import { LetterReveal } from '../motion'
 import { ExtLink } from '../components/atoms'
 import { FolderCard } from '../components/FolderCard'
 import { Scribble } from '../components/icons'
@@ -43,11 +43,6 @@ export default function OpenSource() {
         <span className="mt-6 block text-center">
           <LetterReveal text="OPEN SOURCE" className="ca-display max-w-[9ch] text-center text-6xl leading-[0.92] tracking-tight text-[var(--ca-ink)] sm:text-8xl lg:text-9xl" />
         </span>
-        <DropIn rotate={-3} className="mt-8 max-w-md">
-          <span className="ca-tape inline-block bg-[var(--ca-yellow-soft)] px-6 py-2.5 text-base font-medium leading-snug text-[var(--ca-ink)] shadow-sm [clip-path:polygon(1.5%_0,100%_8%,98.5%_100%,0_92%)]">
-            Mostly maps. {prs.filter((p) => p.status === 'merged').length} pull requests merged across {orgs.length} projects.
-          </span>
-        </DropIn>
       </div>
       <div className="flex flex-col gap-16 px-4 sm:px-8 lg:gap-[12vh] lg:px-20">
         {orgs.map((o, i) => {
@@ -59,7 +54,7 @@ export default function OpenSource() {
               n={orgs.length}
               color={o.color}
               tab={`Repo ${String(i + 1).padStart(2, '0')}`}
-              meta={`${list.length} pull request${list.length === 1 ? '' : 's'}`}
+              meta="Contributor"
               title={o.name}
               blurb={o.blurb}
               links={[

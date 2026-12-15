@@ -29,4 +29,9 @@ describe('OpenSource', () => {
     expect(screen.getAllByText('merged')).toHaveLength(9)
     expect(screen.getAllByText('in review')).toHaveLength(1)
   })
+
+  it('shows no pull request counts', () => {
+    const { container } = render(<OpenSource />)
+    expect(container.textContent).not.toMatch(/\d+ (pull requests?|projects)/i)
+  })
 })
