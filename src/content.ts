@@ -33,10 +33,12 @@ export type Social = {
   color: string
 }
 
-export type Focus = { area: string; detail: string }
+/** light: white lettering, for the dark flag colours. */
+export type Flag = { short: string; long: string; color: string; light?: boolean }
 
 export type Tool = { name: string; logo: string }
-export type ToolGroup = { title: string; color: string; tools: Tool[] }
+/** also: skills with no logo of their own, listed under the tiles. */
+export type ToolGroup = { title: string; color: string; tools: Tool[]; also: string[] }
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 
@@ -52,10 +54,7 @@ export const site = {
     { text: 'ships real code', color: 'var(--ca-purple)' },
     { text: 'minds the stats', color: 'var(--ca-yellow-soft)' },
   ],
-  bio: [
-    'I’m an MSc student in Quantitative Economics and Data Science at BIT Mesra.',
-    'I like problems where the code, the maths and the data all have to agree. Outside my own projects, I contribute to Nominatim, the search engine behind OpenStreetMap, and to Kiwix.',
-  ] as [string, string],
+  bio: 'I’m an MSc student in Quantitative Economics and Data Science at BIT Mesra, and I like problems where the code, the maths and the data all have to agree. I write backend and retrieval systems, test models until they confess, and send fixes upstream to OpenStreetMap’s Nominatim and Kiwix.',
   email: 'priyanshuranjan055@gmail.com',
   avatar: asset('avatar.jpg'),
   heroPhotos: [asset('photos/desk.jpg'), asset('photos/workspace.jpg')] as [string, string],
@@ -74,17 +73,20 @@ export const socials: Social[] = [
   { label: 'Codolio', url: 'https://codolio.com/profile/priyanshu3011', color: 'var(--ca-cyan)' },
 ]
 
-export const focus: Focus[] = [
-  { area: 'Software', detail: 'Backend services and developer tools' },
-  { area: 'Data science', detail: 'Retrieval, ranking and model evaluation' },
-  { area: 'Quant', detail: 'Volatility, risk and order book simulation' },
+export const flags: Flag[] = [
+  { short: 'SDE', long: 'software', color: 'var(--ca-yellow)' },
+  { short: 'ML', long: 'machine learning', color: 'var(--ca-blue)', light: true },
+  { short: 'DATA', long: 'data science', color: 'var(--ca-mint)' },
+  { short: 'QUANT', long: 'finance & risk', color: 'var(--ca-ink)', light: true },
+  { short: 'RAG', long: 'search & retrieval', color: 'var(--ca-orange)' },
+  { short: 'STATS', long: 'econometrics', color: 'var(--ca-pink-soft)' },
 ]
 
 const tool = (name: string, logo: string): Tool => ({ name, logo: asset(`logos/tech/${logo}.svg`) })
 
 export const toolbox: ToolGroup[] = [
   {
-    title: 'Languages',
+    title: 'Languages & core CS',
     color: 'var(--ca-yellow)',
     tools: [
       tool('Python', 'python'),
@@ -94,6 +96,7 @@ export const toolbox: ToolGroup[] = [
       tool('JavaScript', 'javascript'),
       tool('SQL', 'sql'),
     ],
+    also: ['PL/pgSQL', 'Data structures & algorithms', 'OOP', 'DBMS', 'Computer networks'],
   },
   {
     title: 'Web & backend',
@@ -103,9 +106,10 @@ export const toolbox: ToolGroup[] = [
       tool('Django', 'django'),
       tool('React', 'react'),
       tool('Node.js', 'nodejs'),
-      tool('Express', 'express'),
+      tool('REST APIs', 'rest'),
       tool('Tailwind CSS', 'tailwindcss'),
     ],
+    also: ['Express', 'Serverless', 'Pydantic', 'Streamlit', 'LLM integration'],
   },
   {
     title: 'Machine learning & AI',
@@ -118,6 +122,7 @@ export const toolbox: ToolGroup[] = [
       tool('Ollama', 'ollama'),
       tool('Qdrant', 'qdrant'),
     ],
+    also: ['RAG', 'Hybrid search', 'Computer vision', 'Sentence-Transformers', 'BERTopic', 'RAGAS', 'Groq API'],
   },
   {
     title: 'Data & statistics',
@@ -130,6 +135,7 @@ export const toolbox: ToolGroup[] = [
       tool('Matplotlib', 'matplotlib'),
       tool('Jupyter', 'jupyter'),
     ],
+    also: ['Time series', 'Hypothesis testing', 'Bootstrap inference', 'Forecast evaluation'],
   },
   {
     title: 'Databases & cloud',
@@ -142,6 +148,7 @@ export const toolbox: ToolGroup[] = [
       tool('Docker', 'docker'),
       tool('Render', 'render'),
     ],
+    also: ['AWS Lambda', 'S3', 'Rekognition', 'pgvector'],
   },
   {
     title: 'Tools',
@@ -154,6 +161,7 @@ export const toolbox: ToolGroup[] = [
       tool('Vite', 'vitejs'),
       tool('Qt 6', 'qt'),
     ],
+    also: ['CI/CD', 'Vitest', 'Playwright', 'libtorrent'],
   },
 ]
 

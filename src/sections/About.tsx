@@ -1,6 +1,7 @@
-import { education, focus, site, toolbox } from '../content'
+import { education, flags, site, toolbox } from '../content'
 import { DropIn, FadeUp } from '../motion'
 import { CLIPS, CornerTape, Polaroid, Row } from '../components/atoms'
+import { Bunting } from '../components/Bunting'
 import { Wave } from '../components/icons'
 
 function Toolbox() {
@@ -29,6 +30,11 @@ function Toolbox() {
                   </li>
                 ))}
               </ul>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {g.also.map((t) => (
+                  <li key={t} className="border border-[var(--ca-ink)]/30 px-2 py-1 text-xs font-medium leading-tight text-[var(--ca-ink)]">{t}</li>
+                ))}
+              </ul>
             </FadeUp>
           ))}
         </div>
@@ -45,33 +51,28 @@ export default function About() {
       <p className="ca-hand pl-[8%] text-2xl text-[var(--ca-ink)] sm:text-3xl">about me!</p>
 
       <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
-        <DropIn rotate={-7} className="absolute left-[3%] top-60 w-56 xl:left-[5%] xl:w-64">
+        <DropIn rotate={-7} className="absolute left-[3%] top-44 w-56 xl:left-[5%] xl:w-64">
           <span className="pointer-events-auto block w-full"><Polaroid src={p0.src} caption={p0.caption} className="w-full" /></span>
         </DropIn>
-        <DropIn rotate={8} delay={0.1} className="absolute right-[3%] top-36 w-56 xl:right-[5%] xl:w-64">
+        <DropIn rotate={8} delay={0.1} className="absolute right-[3%] top-24 w-56 xl:right-[5%] xl:w-64">
           <span className="pointer-events-auto block w-full"><Polaroid src={p1.src} caption={p1.caption} className="w-full" /></span>
         </DropIn>
       </div>
 
-      <div className="relative z-10 mx-auto mt-10 max-w-5xl sm:mt-16">
-        <FadeUp className="relative mx-auto max-w-xl bg-white px-6 py-8 text-left shadow-[2px_6px_18px_rgba(17,18,18,0.14)] sm:px-10 sm:py-10 lg:max-w-[28rem] xl:max-w-[36rem]">
-          <CornerTape />
-          <p className="text-pretty text-xl font-medium leading-snug tracking-[-0.015em] text-[var(--ca-ink)] sm:text-2xl">{site.bio[0]}</p>
-          <p className="mt-4 text-pretty text-base leading-relaxed text-[var(--ca-ink)]/80">{site.bio[1]}</p>
-          <dl className="mt-7 border-t border-[var(--ca-ink)]/15">
-            {focus.map((f) => (
-              <div key={f.area} className="grid gap-x-6 gap-y-0.5 border-b border-[var(--ca-ink)]/15 py-3 last:border-b-0 last:pb-0 sm:grid-cols-[7rem_1fr]">
-                <dt className="text-[15px] font-semibold text-[var(--ca-ink)]">{f.area}</dt>
-                <dd className="text-[15px] leading-normal text-[var(--ca-ink)]/80">{f.detail}</dd>
-              </div>
-            ))}
-          </dl>
+      <div className="relative z-10 mx-auto mt-[45px] max-w-5xl sm:mt-[76px]">
+        {/* 34px line height matches the ruled paper, so the writing sits on the lines. */}
+        <FadeUp>
+          <p data-ruled className="ca-hand mx-auto max-w-xl text-pretty text-center text-[1.6rem] leading-[34px] text-[var(--ca-ink)] sm:text-[1.8rem] lg:max-w-[27rem] xl:max-w-[38rem]">
+            {site.bio}
+          </p>
         </FadeUp>
 
         <div className="mt-10 flex justify-center gap-6 lg:hidden">
           <Polaroid src={p0.src} caption={p0.caption} className="w-40 -rotate-3" />
           <Polaroid src={p1.src} caption={p1.caption} className="w-40 rotate-3" />
         </div>
+
+        <FadeUp className="mt-16 sm:mt-20 xl:mt-36"><Bunting flags={flags} /></FadeUp>
 
         <Toolbox />
 
