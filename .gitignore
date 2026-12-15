@@ -2,3 +2,5 @@ node_modules
 dist
 .superpowers
 *.pdf
+originals
+docs
