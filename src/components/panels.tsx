@@ -40,7 +40,7 @@ function Pipeline() {
   return (
     <Frame title="returns → second life">
       <div className="flex flex-col items-center gap-3">
-        <div className={`${MONO} border-2 border-[var(--ca-ink)] bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest sm:text-sm`}>📦 returned item</div>
+        <div className={`${MONO} border-2 border-[var(--ca-ink)] bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest sm:text-sm`}>returned item</div>
         <span className="h-5 w-0.5 bg-[var(--ca-ink)]" />
         <div className="w-full max-w-xs border-2 border-[var(--ca-ink)] bg-[var(--ca-cyan)] p-3">
           <p className={`${MONO} text-xs font-bold uppercase tracking-widest`}>Rekognition · multi-angle</p>
@@ -86,7 +86,7 @@ function RagTable() {
           ))}
         </tbody>
       </table>
-      <p className="ca-hand mt-4 text-xl sm:text-2xl">dense → hybrid → rerank, +0.11 MRR ✨</p>
+      <p className="ca-hand mt-4 text-xl sm:text-2xl">dense → hybrid → rerank, +0.11 MRR</p>
     </Frame>
   )
 }
@@ -121,7 +121,7 @@ function FraudTable() {
           </div>
         ))}
       </div>
-      <p className="ca-hand mt-4 text-xl sm:text-2xl">ensembles win by… 0.003 😅</p>
+      <p className="ca-hand mt-4 text-xl sm:text-2xl">ensembles win by… 0.003</p>
     </Frame>
   )
 }
@@ -165,7 +165,7 @@ function VolCurve() {
         <span className="text-[var(--ca-magenta)]">- - forecast</span>
         <span className="opacity-60">- - long-run σ</span>
       </div>
-      <p className="ca-hand mt-3 text-xl sm:text-2xl">shocks fade, vol mean-reverts 📉</p>
+      <p className="ca-hand mt-3 text-xl sm:text-2xl">shocks fade, vol mean-reverts</p>
     </Frame>
   )
 }
@@ -194,7 +194,7 @@ function OrderBook() {
         <div className={`${MONO} bg-[var(--ca-yellow)] px-2 py-1 text-center text-[11px] font-bold uppercase tracking-widest`}>spread 0.20 · mid 101.00</div>
         {bids.map(([p, q]) => row(p, q, 'bid'))}
       </div>
-      <p className="ca-hand mt-1.5 text-xl tall:mt-3 tall:sm:text-2xl">O(log n) insert, lazy cancel ✂️</p>
+      <p className="ca-hand mt-1.5 text-xl tall:mt-3 tall:sm:text-2xl">O(log n) insert, lazy cancel</p>
     </Frame>
   )
 }

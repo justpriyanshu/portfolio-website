@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import * as content from './content'
 import { orgs, projects, toolbox, socials, education, coding } from './content'
@@ -65,5 +65,13 @@ describe('coding profiles', () => {
       expect(p.history.at(-1)!.rating).toBe(p.rating)
       expect(Math.max(...p.history.map((h) => h.rating))).toBe(p.max)
     }
+  })
+})
+
+describe('tone', () => {
+  it('uses no emoji in the copy or project panels', () => {
+    const emoji = /(?!©)\p{Extended_Pictographic}/u
+    expect(JSON.stringify(content)).not.toMatch(emoji)
+    expect(readFileSync('src/components/panels.tsx', 'utf8')).not.toMatch(emoji)
   })
 })

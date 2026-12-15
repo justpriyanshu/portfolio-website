@@ -102,8 +102,6 @@ body {
 .t-creative-artsy .ca-wobble { animation: 2.8s ease-in-out infinite ca-wobble; }
 .t-creative-artsy .ca-spin-slow { animation: 9s linear infinite ca-spin; }
 .t-creative-artsy .ca-blink { transform-origin: 50%; transform-box: fill-box; animation: 4.4s ease-in-out infinite ca-blink; }
-.t-creative-artsy .ca-emoji-a { animation: 4.4s ease-in-out infinite ca-emoji-swap; }
-.t-creative-artsy .ca-emoji-b { opacity: 0; animation: 4.4s ease-in-out -2.2s infinite ca-emoji-swap; }
 
 .t-creative-artsy .ca-splash { animation: 0.45s 1.7s forwards ca-splash-out; }
 .t-creative-artsy .ca-splash-b1 { animation: 10ms linear 0.9s forwards ca-splash-swap; }
@@ -116,14 +114,11 @@ body {
 @keyframes ca-splash-out { to { opacity: 0; visibility: hidden; } }
 @keyframes ca-splash-swap { to { opacity: 0; visibility: hidden; } }
 @keyframes ca-splash-in { to { opacity: 1; transform: none; } }
-@keyframes ca-emoji-swap { 0%, 48% { opacity: 1; } 52%, 98% { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .t-creative-artsy .ca-wobble,
   .t-creative-artsy .ca-spin-slow,
   .t-creative-artsy .ca-blink,
-  .t-creative-artsy .ca-emoji-a { animation: none; }
-  .t-creative-artsy .ca-emoji-b { animation: none; opacity: 0; }
   .t-creative-artsy .ca-splash { display: none; }
 }

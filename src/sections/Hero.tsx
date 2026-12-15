@@ -1,7 +1,7 @@
 import { site } from '../content'
 import { DropIn, Float, LetterReveal, Lens, ScaleIn, useLens } from '../motion'
 import { DoodleBox, Pill, Sticker } from '../components/atoms'
-import { ArrowIcon, CurlArrow, Scribble, SpinFlower, SpinTarget } from '../components/icons'
+import { ArrowIcon, CurlArrow, Scribble } from '../components/icons'
 
 function PhotoBubble({ src, className }: { src: string; className: string }) {
   return (
@@ -21,10 +21,10 @@ export default function Hero() {
   return (
     <section id="home" className="ca-grid relative flex min-h-[100svh] scroll-mt-24 flex-col justify-center overflow-hidden px-4 pb-12 pt-4 sm:pb-16">
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-        <Float className="absolute left-[12%] top-[52%]" amplitude={8} rotate={4} duration={5}>
+        <Float className="absolute left-[12%] top-[68%]" amplitude={8} rotate={4} duration={5}>
           <PhotoBubble src={site.heroPhotos[0]} className="h-20 w-20 -rotate-6" />
         </Float>
-        <Float className="absolute right-[12%] top-[56%]" amplitude={7} rotate={4} duration={6} delay={0.4}>
+        <Float className="absolute right-[12%] top-[71%]" amplitude={7} rotate={4} duration={6} delay={0.4}>
           <PhotoBubble src={site.heroPhotos[1]} className="h-20 w-20 rotate-6" />
         </Float>
       </div>
@@ -102,8 +102,8 @@ export default function Hero() {
           </DropIn>
         </div>
 
-        <h1 className="mt-10 max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight text-[var(--ca-ink)] sm:mt-14 sm:text-6xl">
-          {site.heroTitle[0]} <SpinTarget /> {site.heroTitle[1]} {site.heroTitle[2]} <SpinFlower />
+        <h1 className="mt-9 max-w-[26ch] text-balance text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-[var(--ca-ink)] sm:mt-11 sm:text-[2rem]">
+          {site.heroTitle}
         </h1>
 
         <a

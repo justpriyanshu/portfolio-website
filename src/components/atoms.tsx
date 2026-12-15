@@ -57,26 +57,6 @@ export const CLIPS = [
   'polygon(3% 3%, 16% 1%, 28% 5%, 44% 0%, 58% 4%, 72% 1%, 84% 5%, 97% 2%, 100% 18%, 96% 32%, 100% 48%, 97% 64%, 100% 80%, 96% 94%, 98% 99%, 84% 95%, 68% 100%, 52% 96%, 38% 100%, 22% 95%, 8% 99%, 1% 92%, 4% 78%, 0% 62%, 3% 48%, 0% 34%, 4% 20%, 1% 8%)',
 ]
 
-export function RaggedChip({ label, color, dark, clip }: { label: string; color: string; dark: boolean; clip: string }) {
-  return (
-    <span
-      className={`inline-flex h-14 items-center whitespace-nowrap px-5 text-xl font-semibold tracking-tight sm:h-[4.5rem] sm:px-8 sm:text-3xl ${dark ? 'text-white' : 'text-[var(--ca-ink)]'}`}
-      style={{ backgroundColor: color, clipPath: clip }}
-    >
-      {label}
-    </span>
-  )
-}
-
-export function EmojiSquare({ emoji, color, clip }: { emoji: [string, string]; color: string; clip: string }) {
-  return (
-    <span className="relative inline-block h-14 w-14 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]" style={{ backgroundColor: color, clipPath: clip }} aria-hidden="true">
-      <span className="ca-emoji-a absolute inset-0 flex items-center justify-center text-3xl sm:text-4xl">{emoji[0]}</span>
-      <span className="ca-emoji-b absolute inset-0 flex items-center justify-center text-3xl sm:text-4xl">{emoji[1]}</span>
-    </span>
-  )
-}
-
 /** Hand-font sticky note (hero role/location). */
 export function Sticker({ text, color, className = 'text-2xl' }: { text: string; color: string; className?: string }) {
   return (

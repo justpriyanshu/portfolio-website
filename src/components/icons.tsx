@@ -93,24 +93,6 @@ export const BigSmiley = ({ className }: P) => (
   </svg>
 )
 
-export const SpinTarget = ({ className }: P) => (
-  <svg viewBox="0 0 40 40" className={`inline-block align-[-0.08em] ca-spin-slow h-[0.85em] w-[0.85em] ${className ?? ''}`} aria-hidden="true">
-    <circle cx="20" cy="20" r="18" fill="var(--ca-green)" stroke="var(--ca-ink)" strokeWidth="2" />
-    <circle cx="20" cy="20" r="11" fill="var(--ca-surface)" />
-    <circle cx="20" cy="20" r="5" fill="var(--ca-green)" />
-    <circle cx="14" cy="9" r="2.4" fill="var(--ca-ink)" />
-  </svg>
-)
-
-export const SpinFlower = ({ className }: P) => (
-  <svg viewBox="0 0 40 40" className={`inline-block align-[-0.08em] ca-spin-slow h-[0.85em] w-[0.85em] ${className ?? ''}`} aria-hidden="true">
-    {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
-      <ellipse key={r} cx="20" cy="8" rx="4.6" ry="8" fill="var(--ca-magenta)" transform={`rotate(${r} 20 20)`} />
-    ))}
-    <circle cx="20" cy="20" r="4" fill="var(--ca-ink)" />
-  </svg>
-)
-
 /** Double-stroke scribble under hand-written labels. */
 export const Scribble = ({ className }: P) => (
   <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" className={className} aria-hidden="true">

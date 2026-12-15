@@ -33,7 +33,7 @@ export type Social = {
   color: string
 }
 
-export type Skill = { label: string; color: string; emoji: [string, string]; dark: boolean }
+export type Focus = { area: string; detail: string }
 
 export type Tool = { name: string; logo: string }
 export type ToolGroup = { title: string; color: string; tools: Tool[] }
@@ -46,18 +46,16 @@ export const site = {
   role: 'SDE · Data · Quant',
   roleLong: 'SDE · Data Science · Quant',
   location: 'Ranchi, India',
-  status: 'Open to internships and good problems',
-  heroTitle: ['I build software', 'and models that hold up', 'to scrutiny.'] as [string, string, string],
+  status: 'Open to internships',
+  heroTitle: 'I build software and models that hold up to scrutiny.',
   notes: [
     { text: 'ships real code', color: 'var(--ca-purple)' },
     { text: 'minds the stats', color: 'var(--ca-yellow-soft)' },
   ],
-  bioBadge: "what's up",
   bio: [
-    "I'm an MSc student in Quantitative Economics and Data Science at BIT Mesra, and I like problems where the code, the maths and the data all have to agree.",
-    'I write backend and retrieval systems, test models until they confess, and send fixes upstream to OpenStreetMap’s Nominatim and Kiwix.',
+    'I’m an MSc student in Quantitative Economics and Data Science at BIT Mesra.',
+    'I like problems where the code, the maths and the data all have to agree. Outside my own projects, I contribute to Nominatim, the search engine behind OpenStreetMap, and to Kiwix.',
   ] as [string, string],
-  bioEmoji: ['✨', '📈'] as [string, string],
   email: 'priyanshuranjan055@gmail.com',
   avatar: asset('avatar.jpg'),
   heroPhotos: [asset('photos/desk.jpg'), asset('photos/workspace.jpg')] as [string, string],
@@ -76,13 +74,10 @@ export const socials: Social[] = [
   { label: 'Codolio', url: 'https://codolio.com/profile/priyanshu3011', color: 'var(--ca-cyan)' },
 ]
 
-export const skills: Skill[] = [
-  { label: 'Software Engineering', color: 'var(--ca-yellow)', emoji: ['⚙️', '💻'], dark: false },
-  { label: 'Machine Learning', color: 'var(--ca-green)', emoji: ['🤖', '🧠'], dark: true },
-  { label: 'Quant Finance', color: 'var(--ca-magenta)', emoji: ['📈', '🎲'], dark: true },
-  { label: 'Retrieval & NLP', color: 'var(--ca-blue)', emoji: ['🔎', '📚'], dark: true },
-  { label: 'Statistics', color: 'var(--ca-orange)', emoji: ['📊', '🧮'], dark: false },
-  { label: 'Open Source', color: 'var(--ca-ink)', emoji: ['🌍', '🧩'], dark: true },
+export const focus: Focus[] = [
+  { area: 'Software', detail: 'Backend services and developer tools' },
+  { area: 'Data science', detail: 'Retrieval, ranking and model evaluation' },
+  { area: 'Quant', detail: 'Volatility, risk and order book simulation' },
 ]
 
 const tool = (name: string, logo: string): Tool => ({ name, logo: asset(`logos/tech/${logo}.svg`) })
