@@ -36,7 +36,7 @@ for (const w of widths) {
   const clipped = await page.$$eval('[data-panel]', (els) => els.map((e, i) => [i + 1, e.scrollHeight - e.clientHeight]).filter(([, d]) => d > 1))
   if (clipped.length) { failed = true; console.log(`FAIL ${w}px: panels clipped (panel, px) ${JSON.stringify(clipped)}`) }
   // card tabs must stay within their card
-  const tabOver = await page.$$eval('#work article', (arts) => arts.map((a, i) => {
+  const tabOver = await page.$$eval('#work article, #opensource article', (arts) => arts.map((a, i) => {
     const tab = a.querySelector('[data-tab]').getBoundingClientRect(); const card = a.querySelector('[data-card]').getBoundingClientRect()
     return [i + 1, Math.round(tab.right - card.right)]
   }).filter(([, d]) => d > 0))
@@ -47,6 +47,16 @@ for (const w of widths) {
   await page.screenshot({ path: `${out}/full-${w}.png`, fullPage: true })
   await page.screenshot({ path: `${out}/top-${w}.png` })
   await page.close()
+}
+
+// short laptop screens: the panel frames shrink with viewport height
+for (const [width, height] of [[1024, 700], [1280, 640], [1366, 650]]) {
+  const p = await browser.newPage({ viewport: { width, height } })
+  await p.goto(url, { waitUntil: 'networkidle' })
+  const clipped = await p.$$eval('[data-panel]', (els) => els.map((e, i) => [i + 1, e.scrollHeight - e.clientHeight]).filter(([, d]) => d > 1))
+  if (clipped.length) { failed = true; console.log(`FAIL ${width}x${height}: panels clipped (panel, px) ${JSON.stringify(clipped)}`) }
+  else console.log(`ok ${width}x${height}: panels fit`)
+  await p.close()
 }
 
 const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } })

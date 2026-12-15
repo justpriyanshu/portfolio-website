@@ -24,7 +24,14 @@ export type PR = {
   status: 'merged' | 'review'
 }
 
-export type Org = { name: string; logo: string; url: string }
+export type Org = {
+  name: string
+  repo: string
+  logo: string
+  blurb: string
+  tags: [string, string]
+  color: CardColor
+}
 
 export type Social = {
   label: 'GitHub' | 'LinkedIn' | 'Codeforces' | 'Codolio'
@@ -160,11 +167,38 @@ export const projects: Project[] = [
 ]
 
 export const orgs: Org[] = [
-  { name: 'Nominatim', logo: asset('logos/nominatim.png'), url: 'https://github.com/osm-search/Nominatim' },
-  { name: 'Kiwix', logo: asset('logos/kiwix.png'), url: 'https://github.com/kiwix/kiwix-desktop' },
-  { name: 'Photon', logo: asset('logos/komoot.png'), url: 'https://github.com/komoot/photon' },
-  { name: '3D Model Repo', logo: asset('logos/fossgis.png'), url: 'https://github.com/fossgis/3dmr' },
-  { name: 'PyCode Workbench', logo: asset('logos/pycode.png'), url: 'https://github.com/KartikeyG-world/pycode-intelligence-workbench' },
+  {
+    name: 'Nominatim',
+    repo: 'osm-search/Nominatim',
+    logo: asset('logos/nominatim.png'),
+    blurb: 'The search engine behind OpenStreetMap. I work on how places get their categories and ranks, and fixed structured postcode search.',
+    tags: ['Python', 'PL/pgSQL'],
+    color: 'blue',
+  },
+  {
+    name: 'Kiwix',
+    repo: 'kiwix/kiwix-desktop',
+    logo: asset('logos/kiwix.png'),
+    blurb: 'An offline reader for Wikipedia and other sites. I worked on how it identifies itself to download servers and how it picks a text-to-speech voice.',
+    tags: ['C++', 'Qt 6'],
+    color: 'ink',
+  },
+  {
+    name: 'Photon',
+    repo: 'komoot/photon',
+    logo: asset('logos/komoot.png'),
+    blurb: 'An open-source geocoder for OpenStreetMap data. I connected it to the categories that Nominatim now stores.',
+    tags: ['Java', 'Geocoding'],
+    color: 'yellow',
+  },
+  {
+    name: '3D Model Repo',
+    repo: 'fossgis/3dmr',
+    logo: asset('logos/fossgis.png'),
+    blurb: 'A library of 3D models for OpenStreetMap. I made search filters work together and gave them a proper filter bar.',
+    tags: ['Python', 'Django'],
+    color: 'magenta',
+  },
 ]
 
 const pr = (repo: string, number: number, title: string, status: PR['status'] = 'merged'): PR => ({
@@ -182,8 +216,6 @@ export const prs: PR[] = [
   pr('kiwix/kiwix-desktop', 1636, 'Use the ZIM’s ISO 639-3 code directly for the TTS language', 'review'),
   pr('fossgis/3dmr', 105, 'Combine query, tag and category filters in search; keep them across pages'),
   pr('fossgis/3dmr', 106, 'Add a category and tag filter bar below the navbar'),
-  pr('KartikeyG-world/pycode-intelligence-workbench', 155, 'Preserve deferred execution for async generators in the call graph'),
-  pr('KartikeyG-world/pycode-intelligence-workbench', 156, 'Add safe deletion controls to the analysis history drawer'),
 ]
 
 /**

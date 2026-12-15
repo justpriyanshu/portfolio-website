@@ -1,13 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
-import Work, { tabOffset, cardTheme } from './Work'
+import Work from './Work'
+import { tabOffset, cardTheme } from '../components/FolderCard'
 import { projects } from '../content'
 
 describe('tabOffset', () => {
-  it('starts flush and spreads six tabs evenly so the last one still fits', () => {
+  it('spreads tabs evenly from flush left to the right edge', () => {
     expect(tabOffset(0, 6)).toBe('0')
-    expect(tabOffset(1, 6)).toBe('min(calc(21% - 72px), calc((100% - 262px) * 0.2))')
-    expect(tabOffset(5, 6)).toBe('min(calc(105% - 72px), calc((100% - 262px) * 1))')
+    expect(tabOffset(1, 6)).toBe('calc((100% - 262px) * 0.2)')
+    expect(tabOffset(5, 6)).toBe('calc((100% - 262px) * 1)')
+    expect(tabOffset(3, 4)).toBe('calc((100% - 262px) * 1)')
   })
 })
 
@@ -26,7 +28,7 @@ describe('Work', () => {
     const cards = screen.getAllByRole('article')
     expect(cards).toHaveLength(6)
     cards.forEach((card, i) => {
-      expect(within(card).getByText(`Project 0${i + 1}`)).toBeInTheDocument()
+      expect(card).toHaveTextContent(`Project 0${i + 1}`)
       expect(within(card).getByRole('link', { name: /view project/i })).toHaveAttribute('href', projects[i].repo)
     })
   })

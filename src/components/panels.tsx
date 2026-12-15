@@ -14,7 +14,7 @@ function Frame({ title, children, className = '' }: { title: string; children: R
 
 function Terminal() {
   return (
-    <div className={`${MONO} flex h-full w-full flex-col bg-[var(--ca-ink)] p-4 text-[11px] leading-relaxed text-white/90 sm:p-6 sm:text-sm`}>
+    <div className={`${MONO} flex h-full w-full flex-col bg-[var(--ca-ink)] p-4 text-[11px] leading-relaxed text-white/90 sm:p-6 sm:text-sm lg:max-xl:p-4 lg:max-xl:text-xs`}>
       <div className="mb-3 flex gap-1.5">
         <span className="h-3 w-3 rounded-full bg-[var(--ca-magenta)]" />
         <span className="h-3 w-3 rounded-full bg-[var(--ca-yellow)]" />
@@ -175,7 +175,7 @@ function OrderBook() {
   const bids: [number, number][] = [[100.9, 260], [100.8, 450], [100.7, 150], [100.6, 300]]
   const max = 450
   const row = (p: number, q: number, side: 'ask' | 'bid') => (
-    <div key={`${side}${p}`} className={`${MONO} relative grid grid-cols-2 px-2 py-1 text-xs font-bold sm:text-sm`}>
+    <div key={`${side}${p}`} className={`${MONO} relative grid grid-cols-2 px-2 py-0.5 text-xs tall:py-1 font-bold sm:text-sm`}>
       <span
         className="absolute inset-y-0 right-0"
         style={{ width: `${(q / max) * 100}%`, background: side === 'ask' ? 'var(--ca-pink-soft)' : 'var(--ca-mint)' }}
@@ -194,7 +194,7 @@ function OrderBook() {
         <div className={`${MONO} bg-[var(--ca-yellow)] px-2 py-1 text-center text-[11px] font-bold uppercase tracking-widest`}>spread 0.20 · mid 101.00</div>
         {bids.map(([p, q]) => row(p, q, 'bid'))}
       </div>
-      <p className="ca-hand mt-3 text-xl sm:text-2xl">O(log n) insert, lazy cancel ✂️</p>
+      <p className="ca-hand mt-1.5 text-xl tall:mt-3 tall:sm:text-2xl">O(log n) insert, lazy cancel ✂️</p>
     </Frame>
   )
 }

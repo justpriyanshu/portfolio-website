@@ -11,11 +11,9 @@ describe('projects', () => {
 })
 
 describe('open-source PRs', () => {
-  it('lists exactly the 12 real contributions with PR urls', () => {
+  it('lists exactly the 10 contributions shown with PR urls', () => {
     const ids = prs.map((p) => `${p.repo}#${p.number}`).sort()
     expect(ids).toEqual([
-      'KartikeyG-world/pycode-intelligence-workbench#155',
-      'KartikeyG-world/pycode-intelligence-workbench#156',
       'fossgis/3dmr#105',
       'fossgis/3dmr#106',
       'kiwix/kiwix-desktop#1631',
@@ -38,9 +36,13 @@ describe('open-source PRs', () => {
 describe('content hygiene', () => {
   const all = JSON.stringify(content)
   it.each([
-    'CGPA', 'Specialist', 'Vice President', 'Portfoliofy',
+    'GPA',
+    'Specialist', 'Vice President', 'pycode', 'PyCode', 'Portfoliofy',
   ])('never contains %s', (banned) => {
     expect(all).not.toContain(banned)
+  })
+  it('never contains a phone number', () => {
+    expect(all).not.toMatch(/(?<!\d)[6-9]\d{4}[ -]?\d{5}(?!\d)/)
   })
 })
 
